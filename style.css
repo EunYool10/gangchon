@@ -137,7 +137,18 @@ h2 { margin: 0; font-size: 34px; line-height: 1.25; }
 .place .photo img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
 #railpark .photo img { object-position: 50% 40%; }
 #deungseon .photo img { object-position: 50% 32%; }
+.place-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
 .place-head h3 { margin: 0; font-size: 27px; line-height: 1.3; }
+.map-link {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; height: 32px; padding: 0 12px;
+  border: 1px solid var(--line-2); border-radius: 6px; background: #fff;
+  font: 600 13.5px/1 var(--text); color: var(--ink-2); cursor: pointer;
+}
+.map-link:hover { border-color: var(--river); color: var(--river); }
+
+/* 사진: 눌러서 크게 보기 */
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.zoom:focus-visible { outline-offset: 3px; }
 .place-head p { max-width: 680px; margin: 6px 0 0; font-size: 16.5px; line-height: 1.75; color: var(--ink); }
 
 /* 장소 안: 설명(왼쪽) + 표(오른쪽) */
@@ -166,6 +177,13 @@ h2 { margin: 0; font-size: 34px; line-height: 1.25; }
 .info td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .info td small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
+/* 레일바이크 다음 출발 */
+.sub-text .next-time { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 2px 0 0; }
+.next-time b { font: 700 30px/1.2 var(--text); color: var(--river); font-variant-numeric: tabular-nums; }
+.next-time span { font-size: 15px; color: var(--ink-2); }
+.sub-text .next-note { margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.deps span.now { color: var(--river); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
 /* 레일바이크 코스: 노선도 */
 .line { position: relative; list-style: none; display: flex; align-items: flex-start; margin: 14px 0 0; padding: 0; }
 .line::before { content: ""; position: absolute; top: 7px; left: 56px; right: 56px; height: 3px; background: var(--rail); }
@@ -187,6 +205,7 @@ h2 { margin: 0; font-size: 34px; line-height: 1.25; }
 .leaflet-popup-content-wrapper { border-radius: 6px; }
 .leaflet-popup-content { margin: 10px 14px; font-size: 14px; line-height: 1.6; }
 .leaflet-popup-content b { display: block; font-size: 15px; }
+.leaflet-popup-content a.pop-link { display: block; margin-top: 6px; font-weight: 600; color: var(--river); }
 
 /* ── 오는 길 · 지나온 길: 작은 제목 + 표, 오른쪽 사진 ── */
 .two { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); gap: 40px; align-items: start; margin-top: 28px; }
@@ -244,6 +263,8 @@ h2 { margin: 0; font-size: 34px; line-height: 1.25; }
 .made a { color: var(--ink); font-weight: 600; }
 .link-btn { padding: 0; border: 0; background: none; font: 500 14px/1.5 var(--text); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .link-btn:hover { color: var(--ink); }
+.foot-btns { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ── 대화상자 ── */
 dialog { color: var(--ink); font-family: var(--text); }
@@ -255,6 +276,15 @@ dialog::backdrop { background: rgba(16, 22, 21, .5); }
 .ask .btn { height: 38px; font-size: 14px; }
 .btn-line { height: 38px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 6px; background: #fff; color: var(--ink); font: 600 14px/1 var(--text); cursor: pointer; }
 .btn-line:hover { background: var(--soft); }
+
+/* 사진 크게 보기 창 */
+.viewer { max-width: 96vw; max-height: 94vh; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #111615; }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer img { display: block; width: auto; height: auto; max-width: min(1100px, 96vw); max-height: calc(94vh - 72px); margin: 0 auto; object-fit: contain; }
+.viewer-cap { margin: 0; padding: 12px 16px 14px; font-size: 14px; line-height: 1.5; color: #e3e8e6; }
+.viewer-cap small { display: block; margin-top: 2px; font-size: 12.5px; color: #9aa4a1; }
+.viewer-close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 6px; background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; }
+.viewer-close:hover { background: rgba(0, 0, 0, .75); }
 
 .credits { width: min(760px, calc(100vw - 32px)); max-height: min(86vh, 900px); padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #fff; }
 .credits[open] { display: flex; flex-direction: column; }

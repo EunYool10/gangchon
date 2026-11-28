@@ -15,7 +15,7 @@
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEdu_OTFBoldA.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -50,7 +50,9 @@
     <!-- 1. 강촌 소개 -->
     <section id="intro" class="intro">
       <figure class="cover">
-        <img src="images/old-station-1984.jpg" width="1280" height="1591" alt="1984년, 바위산 아래 북한강 변 옛 강촌역 앞을 지나는 비둘기호 열차와 강 위의 다리">
+        <button type="button" class="zoom" data-zoom data-by="Konarail" data-license="CC BY-SA 4.0" aria-label="사진 크게 보기">
+          <img src="images/old-station-1984.jpg" width="1280" height="1591" alt="1984년, 바위산 아래 북한강 변 옛 강촌역 앞을 지나는 비둘기호 열차와 강 위의 다리">
+        </button>
         <figcaption>1984년 6월, 옛 강촌역 앞을 지나는 비둘기호 열차</figcaption>
       </figure>
 
@@ -97,7 +99,10 @@
       <!-- 구곡폭포와 문배마을 -->
       <article class="place" id="gugok">
         <header class="place-head">
-          <h3>구곡폭포와 문배마을</h3>
+          <div class="place-title">
+            <h3>구곡폭포와 문배마을</h3>
+            <button type="button" class="map-link" data-map="gugok"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg>지도에서 보기</button>
+          </div>
           <p>아홉 굽이를 돌아 떨어지는 높이 약 50m의 폭포와, 그 위 산속 분지에 자리한 마을입니다.</p>
         </header>
         <div class="sub">
@@ -138,7 +143,10 @@
       <!-- 옛 강촌역 일대 -->
       <article class="place" id="oldstation">
         <header class="place-head">
-          <h3>옛 강촌역 일대</h3>
+          <div class="place-title">
+            <h3>옛 강촌역 일대</h3>
+            <button type="button" class="map-link" data-map="oldstation"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg>지도에서 보기</button>
+          </div>
           <p>2010년까지 기차가 서던 강가의 옛 역 앞, 강촌유원지입니다. 북한강을 따라 산책로가 길게 이어집니다.</p>
         </header>
         <div class="sub">
@@ -168,11 +176,16 @@
       <!-- 강촌레일파크 -->
       <article class="place" id="railpark">
         <figure class="photo">
+          <button type="button" class="zoom" data-zoom data-by="Gage Skidmore" data-license="CC BY-SA 4.0" aria-label="사진 크게 보기">
           <img src="images/railpark-train.jpg" width="1280" height="854" loading="lazy" alt="GANGCHON RAIL PARK라고 적힌 빨간 낭만열차에 사람들이 타는 모습">
+        </button>
           <figcaption>레일바이크 끝 구간을 잇는 낭만열차 (2025년 11월)</figcaption>
         </figure>
         <header class="place-head">
-          <h3>강촌레일파크</h3>
+          <div class="place-title">
+            <h3>강촌레일파크</h3>
+            <button type="button" class="map-link" data-map="railpark"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg>지도에서 보기</button>
+          </div>
           <p>옛 경춘선 철길 위를 레일바이크와 낭만열차로 달려 옛 강촌역까지 내려옵니다.</p>
         </header>
         <div class="block">
@@ -187,6 +200,11 @@
         </div>
         <div class="sub">
           <div class="sub-text">
+            <div class="next" id="next-dep" hidden>
+              <h4>다음 출발</h4>
+              <p class="next-time"><b id="next-time"></b><span id="next-left"></span></p>
+              <p class="next-note" id="next-note"></p>
+            </div>
             <h4>알아 둘 것</h4>
             <ul class="dots">
               <li>편도 코스라서 김유정역까지는 무료 셔틀버스로 돌아갑니다.</li>
@@ -196,7 +214,7 @@
           </div>
           <table class="info">
             <caption>이용 안내</caption>
-            <tr><th scope="row">출발 시각</th><td>09:00 · 10:00 · 11:00 · 12:00 · 13:30 · 14:30 · 15:30 · 16:30 · 17:30<small>5~10월 주말과 공휴일은 18:30 추가</small></td></tr>
+            <tr><th scope="row">출발 시각</th><td><span class="deps" id="deps"><span>09:00</span> · <span>10:00</span> · <span>11:00</span> · <span>12:00</span> · <span>13:30</span> · <span>14:30</span> · <span>15:30</span> · <span>16:30</span> · <span>17:30</span></span><small>5~10월 주말과 공휴일은 18:30 추가</small></td></tr>
             <tr><th scope="row">요금</th><td>2인승 40,000원<br>4인승 56,000원</td></tr>
             <tr><th scope="row">예약</th><td>누리집에서 미리 예약</td></tr>
             <tr><th scope="row">탑승장</th><td>신동면 김유정로 1383 (김유정역)</td></tr>
@@ -208,11 +226,16 @@
       <!-- 등선폭포와 삼악산 -->
       <article class="place" id="deungseon">
         <figure class="photo">
+          <button type="button" class="zoom" data-zoom data-by="Sadopaul" data-license="CC BY 4.0" aria-label="사진 크게 보기">
           <img src="images/samaksan.jpg" width="1280" height="960" loading="lazy" alt="소나무가 자라는 삼악산의 바위 봉우리">
+        </button>
           <figcaption>삼악산 정상부 (2023년 12월)</figcaption>
         </figure>
         <header class="place-head">
-          <h3>등선폭포와 삼악산</h3>
+          <div class="place-title">
+            <h3>등선폭포와 삼악산</h3>
+            <button type="button" class="map-link" data-map="deungseon"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg>지도에서 보기</button>
+          </div>
           <p>강촌유원지에서 동쪽으로 2km쯤, 등선폭포를 지나 삼악산으로 오르는 길이 이어집니다.</p>
         </header>
         <div class="sub">
@@ -249,7 +272,10 @@
       <!-- 엘리시안 강촌 -->
       <article class="place" id="elysian">
         <header class="place-head">
-          <h3>엘리시안 강촌</h3>
+          <div class="place-title">
+            <h3>엘리시안 강촌</h3>
+            <button type="button" class="map-link" data-map="elysian"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg>지도에서 보기</button>
+          </div>
           <p>북한강변길의 리조트로, 서울에서 가까운 스키장으로 알려져 있습니다.</p>
         </header>
         <div class="sub">
@@ -300,7 +326,9 @@
           </table>
         </div>
         <figure class="photo">
+          <button type="button" class="zoom" data-zoom data-by="Twotwo2019" data-license="CC BY-SA 3.0" aria-label="사진 크게 보기">
           <img src="images/gangchon-station.jpg" width="1280" height="960" loading="lazy" alt="둥근 유리 외벽에 강촌역 간판이 달린 역 건물과 넓은 광장">
+        </button>
           <figcaption>지금의 강촌역 (2023년 12월)</figcaption>
         </figure>
       </div>
@@ -331,7 +359,9 @@
           </table>
         </div>
         <figure class="photo">
+          <button type="button" class="zoom" data-zoom data-by="yeowatzup" data-license="CC BY 2.0" aria-label="사진 크게 보기">
           <img src="images/gangchon-winter-2008.jpg" width="1280" height="960" loading="lazy" alt="눈 덮인 강변과 산 사이로 지나가는 붉은 철교">
+        </button>
           <figcaption>2008년 12월, 눈 내린 강촌</figcaption>
         </figure>
       </div>
@@ -406,7 +436,11 @@
 
     <footer class="foot">
       <p class="made">제작: <a href="https://eunyool10.github.io/link-collection/" data-leave>은율</a></p>
-      <button type="button" class="link-btn" data-open-credits>출처와 사용한 자료</button>
+      <div class="foot-btns">
+        <button type="button" class="link-btn" id="copy-url">주소 복사</button>
+        <button type="button" class="link-btn" data-open-credits>출처와 사용한 자료</button>
+        <span class="sr" id="copy-status" role="status"></span>
+      </div>
     </footer>
 
   </main>
@@ -420,6 +454,15 @@
     <button type="button" class="btn-line" data-leave-cancel>취소</button>
     <button type="button" class="btn" data-leave-go>이동</button>
   </div>
+</dialog>
+
+<!-- 사진 크게 보기 -->
+<dialog id="viewer" class="viewer" aria-label="사진 크게 보기">
+  <button type="button" class="viewer-close" data-close-viewer aria-label="닫기">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <img id="viewer-img" src="data:," alt="">
+  <p class="viewer-cap"><span id="viewer-cap"></span><small id="viewer-by"></small></p>
 </dialog>
 
 <!-- 출처 -->
@@ -517,6 +560,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="main.js?v=13"></script>
+<script src="main.js?v=14"></script>
 </body>
 </html>
