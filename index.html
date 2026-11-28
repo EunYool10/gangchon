@@ -10,29 +10,26 @@
 <meta property="og:description" content="북한강 물가 마을 강촌. 구곡폭포, 문배마을, 레일바이크, 삼악산.">
 <meta property="og:image" content="https://eunyool10.github.io/gangchon/images/gangchon-station.jpg">
 <meta property="og:url" content="https://eunyool10.github.io/gangchon/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232a64c5'/%3E%3Cpath d='M4 20c4-3 8-3 12 0s8 3 12 0' stroke='%23fff' stroke-width='2.4' fill='none'/%3E%3Cpath d='M4 25c4-3 8-3 12 0s8 3 12 0' stroke='%23fff' stroke-width='2.4' fill='none' opacity='.6'/%3E%3Cpath d='M7 15l6-8 4 5 3-3 5 6' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231d6273'/%3E%3Cpath d='M4 20c4-3 8-3 12 0s8 3 12 0' stroke='%23fff' stroke-width='2.4' fill='none'/%3E%3Cpath d='M4 25c4-3 8-3 12 0s8 3 12 0' stroke='%23fff' stroke-width='2.4' fill='none' opacity='.6'/%3E%3Cpath d='M7 15l6-8 4 5 3-3 5 6' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEdu_OTFBoldA.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="#intro">강촌<span>춘천 남산면</span></a>
-    <div class="top-btns">
-      <button type="button" class="top-btn toc-btn" aria-controls="toc" aria-expanded="false">목차</button>
-    </div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#intro">강촌<small>춘천시 남산면</small></a>
+    <button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false">목차</button>
   </div>
 </header>
 
-<div class="layout">
+<div class="page">
 
   <aside class="toc" id="toc" aria-label="목차">
-    <nav class="toc-panel">
+    <nav class="toc-list">
       <a class="toc-h" href="#intro">강촌 소개</a>
       <a class="toc-h" href="#places">가볼 곳</a>
       <a class="toc-i" href="#gugok">구곡폭포와 문배마을</a>
@@ -49,257 +46,265 @@
     </nav>
   </aside>
 
-  <main class="content">
+  <main class="main">
 
-    <section id="intro" class="hero">
-      <div class="hero-text">
-        <h1>강촌</h1>
-        <p class="hero-sub">강원특별자치도 춘천시 남산면 · 북한강 물가 마을</p>
-        <p>강촌의 옛 이름은 ‘물깨말’, 물가에 있는 마을이라는 뜻입니다. 이름처럼 북한강이 마을을 감싸고 흐르고, 강 건너에는 삼악산이 솟아 있습니다.</p>
-        <p>1939년 경춘선 강촌역이 생긴 뒤로 강촌은 기차를 타고 찾아오는 곳이 되었습니다. 1970~80년대에는 대학생들의 MT 명소였고, 나훈아의 ‘강촌에 살고 싶네’(1969)도 이곳을 노래했습니다.</p>
-        <p>2010년 복선전철이 놓이면서 강가의 옛 역은 600m쯤 떨어진 새 역으로 옮겨 갔습니다. 대신 옛 철길 위로는 지금 레일바이크가 달립니다.</p>
-        <dl class="hero-facts">
-          <div><dt>기차</dt><dd>경춘선 강촌역</dd></div>
-          <div><dt>자동차</dt><dd>서울양양고속도로 강촌IC</dd></div>
-        </dl>
-      </div>
-      <figure class="hero-photo">
+    <section id="intro" class="intro">
+      <figure class="cover">
         <img src="images/old-station-1984.jpg" width="1280" height="1591" alt="1984년, 바위산 아래 북한강 변 옛 강촌역 앞을 지나는 비둘기호 열차와 강 위의 다리">
         <figcaption>1984년 6월, 옛 강촌역 앞을 지나는 비둘기호 열차</figcaption>
       </figure>
+      <h1>강촌</h1>
+      <p class="where">강원특별자치도 춘천시 남산면 · 북한강 물가 마을</p>
+      <div class="intro-text">
+        <p>강촌의 옛 이름은 ‘물깨말’, 물가에 있는 마을이라는 뜻입니다. 이름처럼 북한강이 마을을 감싸고 흐르고, 강 건너에는 삼악산이 솟아 있습니다.</p>
+        <p>1939년 경춘선 강촌역이 생긴 뒤로 강촌은 기차를 타고 찾아오는 곳이 되었습니다. 1970~80년대에는 대학생들의 MT 명소였고, 나훈아의 ‘강촌에 살고 싶네’(1969)도 이곳을 노래했습니다.</p>
+        <p>2010년 복선전철이 놓이면서 강가의 옛 역은 600m쯤 떨어진 새 역으로 옮겨 갔습니다. 대신 옛 철길 위로는 지금 레일바이크가 달립니다.</p>
+      </div>
+      <dl class="getting">
+        <div><dt>기차</dt><dd>경춘선 강촌역</dd></div>
+        <div><dt>자동차</dt><dd>서울양양고속도로 강촌IC</dd></div>
+      </dl>
     </section>
 
-    <section id="places" class="places">
+    <section id="places">
       <h2>가볼 곳</h2>
+      <p class="sec-note">요금과 시간은 2026년 11월 27일에 확인한 내용입니다. 바뀔 수 있으니 가기 전에 한 번 더 확인하세요.</p>
 
-      <p class="checked">요금과 시간은 2026년 11월 27일에 확인한 내용입니다. 바뀔 수 있으니 가기 전에 한 번 더 확인하세요.</p>
-
-      <article class="spot" id="gugok">
+      <article class="place" id="gugok">
         <h3>구곡폭포와 문배마을</h3>
-        <p class="lead">아홉 굽이를 돌아 떨어지는 높이 약 50m의 폭포와, 그 위 산속 분지에 자리한 마을입니다.</p>
-
-        <div class="part">
-          <h4>구곡폭포</h4>
-          <p>봉화산 기슭의 폭포로, 아홉 굽이를 돌아 떨어진다고 해서 구곡폭포라 하고 구구리폭포라고도 부릅니다. 큰비가 내린 뒤에 물줄기가 가장 웅장하고, 가을에는 폭포 주변에 단풍이 들며, 겨울에는 폭포가 얼어붙어 빙벽을 타는 사람들이 찾아옵니다.</p>
-          <dl class="facts">
-            <div><dt>주소</dt><dd>남산면 강촌구곡길 254</dd></div>
-            <div><dt>입장료</dt><dd>2,000원<small>65세 이상, 6세 이하, 장애인, 국가유공자 등 면제</small></dd></div>
-            <div><dt>주차</dt><dd>약 200대</dd></div>
-            <div><dt>문의</dt><dd><a href="tel:0332610088">033-261-0088</a></dd></div>
-            <div class="wide"><dt>가는 길</dt><dd>강촌역에서 걸어서 약 1시간</dd></div>
-          </dl>
+        <p class="sum">아홉 굽이를 돌아 떨어지는 높이 약 50m의 폭포와, 그 위 산속 분지에 자리한 마을입니다.</p>
+        <div class="sub">
+          <div class="sub-text">
+            <h4>구곡폭포</h4>
+            <p>봉화산 기슭의 폭포로, 아홉 굽이를 돌아 떨어진다고 해서 구곡폭포라 하고 구구리폭포라고도 부릅니다. 큰비가 내린 뒤에 물줄기가 가장 웅장하고, 가을에는 폭포 주변에 단풍이 들며, 겨울에는 폭포가 얼어붙어 빙벽을 타는 사람들이 찾아옵니다.</p>
+          </div>
+          <table class="info">
+            <tr><th scope="row">주소</th><td>남산면 강촌구곡길 254</td></tr>
+            <tr><th scope="row">입장료</th><td>2,000원<small>65세 이상, 6세 이하, 장애인, 국가유공자 등 면제</small></td></tr>
+            <tr><th scope="row">주차</th><td>약 200대</td></tr>
+            <tr><th scope="row">문의</th><td><a href="tel:0332610088">033-261-0088</a></td></tr>
+            <tr><th scope="row">가는 길</th><td>강촌역에서 걸어서 약 1시간</td></tr>
+          </table>
         </div>
-
-        <div class="part">
-          <h4>문배마을</h4>
-          <p>폭포 입구에서 능선길로 40분쯤 오르면 나오는 옛 화전민 마을입니다. 생김새가 짐을 가득 실은 배를 닮아 문배마을이라 불렸다고 하며, 마을 식당에서 산채비빔밥과 토종닭 요리를 팝니다.</p>
-          <dl class="facts">
-            <div><dt>주소</dt><dd>남산면 강촌문배길</dd></div>
-            <div><dt>가는 길</dt><dd>구곡폭포 입구에서 걸어서 40분 안팎</dd></div>
-          </dl>
+        <div class="sub">
+          <div class="sub-text">
+            <h4>문배마을</h4>
+            <p>폭포 입구에서 능선길로 40분쯤 오르면 나오는 옛 화전민 마을입니다. 생김새가 짐을 가득 실은 배를 닮아 문배마을이라 불렸다고 하며, 마을 식당에서 산채비빔밥과 토종닭 요리를 팝니다.</p>
+          </div>
+          <table class="info">
+            <tr><th scope="row">주소</th><td>남산면 강촌문배길</td></tr>
+            <tr><th scope="row">가는 길</th><td>구곡폭포 입구에서 걸어서 40분 안팎</td></tr>
+          </table>
         </div>
       </article>
 
-      <article class="spot" id="oldstation">
+      <article class="place" id="oldstation">
         <h3>옛 강촌역 일대</h3>
-        <p class="lead">2010년까지 기차가 서던 강가의 옛 역 앞, 강촌유원지입니다. 북한강을 따라 산책로가 길게 이어집니다.</p>
-        <ul class="highlights">
-          <li><h4>출렁다리</h4><p>1972년에 처음 놓인 길이 277m의 출렁다리는 1981년 새 강촌교가 생기고 안전 문제가 불거져 1985년에 철거됐습니다. 2016년 9월 강촌천 위에 길이 58m로 다시 놓였습니다.</p></li>
-          <li><h4>노래비</h4><p>‘강촌에 살고 싶네’ 노래비는 2005년에 세워졌고, 버튼을 누르면 노래가 흘러나옵니다.</p></li>
-          <li><h4>물깨말 정원</h4><p>2026년 8월 출렁다리 옆에 문을 연 약 2,000㎡ 정원입니다. 기찻길 산책로와 암석원이 있습니다.</p></li>
-          <li><h4>북한강 물새길</h4><p>춘천 봄내길 5코스. 옛 강촌역에서 백양리역까지 2.1km, 한 시간쯤 걷는 쉬운 길입니다.</p></li>
-        </ul>
-        <dl class="facts">
-          <div><dt>주소</dt><dd>남산면 강촌로 34 (강촌유원지)</dd></div>
-          <div><dt>입장료</dt><dd>없음</dd></div>
-          <div><dt>가는 길</dt><dd>강촌역에서 600m쯤</dd></div>
-          <div><dt>문의</dt><dd><a href="tel:0332624464">033-262-4464</a></dd></div>
-        </dl>
+        <p class="sum">2010년까지 기차가 서던 강가의 옛 역 앞, 강촌유원지입니다. 북한강을 따라 산책로가 길게 이어집니다.</p>
+        <div class="sub">
+          <ul class="points">
+            <li><h4>출렁다리</h4><p>1972년에 처음 놓인 길이 277m의 출렁다리는 1981년 새 강촌교가 생기고 안전 문제가 불거져 1985년에 철거됐습니다. 2016년 9월 강촌천 위에 길이 58m로 다시 놓였습니다.</p></li>
+            <li><h4>노래비</h4><p>‘강촌에 살고 싶네’ 노래비는 2005년에 세워졌고, 버튼을 누르면 노래가 흘러나옵니다.</p></li>
+            <li><h4>물깨말 정원</h4><p>2026년 8월 출렁다리 옆에 문을 연 약 2,000㎡ 정원입니다. 기찻길 산책로와 암석원이 있습니다.</p></li>
+            <li><h4>북한강 물새길</h4><p>춘천 봄내길 5코스. 옛 강촌역에서 백양리역까지 2.1km, 한 시간쯤 걷는 쉬운 길입니다.</p></li>
+          </ul>
+          <table class="info">
+            <tr><th scope="row">주소</th><td>남산면 강촌로 34 (강촌유원지)</td></tr>
+            <tr><th scope="row">입장료</th><td>없음</td></tr>
+            <tr><th scope="row">가는 길</th><td>강촌역에서 600m쯤</td></tr>
+            <tr><th scope="row">문의</th><td><a href="tel:0332624464">033-262-4464</a></td></tr>
+          </table>
+        </div>
       </article>
 
-      <article class="spot spot-photo" id="railpark">
-        <figure>
+      <article class="place" id="railpark">
+        <figure class="photo">
           <img src="images/railpark-train.jpg" width="1280" height="854" loading="lazy" alt="GANGCHON RAIL PARK라고 적힌 빨간 낭만열차에 사람들이 타는 모습">
           <figcaption>레일바이크 끝 구간을 잇는 낭만열차 (2025년 11월)</figcaption>
         </figure>
         <h3>강촌레일파크</h3>
-        <p class="lead">옛 경춘선 철길 위를 레일바이크와 낭만열차로 달려 옛 강촌역까지 내려옵니다.</p>
-        <ol class="course" aria-label="코스">
-          <li class="stop"><b>김유정역 탑승장</b><span>출발</span></li>
-          <li class="leg"><span>레일바이크 6km</span></li>
-          <li class="stop"><b>중간휴게소</b><span>갈아타기</span></li>
-          <li class="leg"><span>낭만열차 2.5km</span></li>
-          <li class="stop"><b>옛 강촌역</b><span>도착</span></li>
+        <p class="sum">옛 경춘선 철길 위를 레일바이크와 낭만열차로 달려 옛 강촌역까지 내려옵니다.</p>
+        <ol class="line" aria-label="레일바이크 코스">
+          <li class="st"><b>김유정역 탑승장</b><span>출발</span></li>
+          <li class="seg">레일바이크 6km</li>
+          <li class="st"><b>중간휴게소</b><span>갈아타기</span></li>
+          <li class="seg">낭만열차 2.5km</li>
+          <li class="st"><b>옛 강촌역</b><span>도착</span></li>
         </ol>
-        <p>편도 코스라서 김유정역까지는 무료 셔틀버스로 돌아갑니다. 2012년 8월에 운행을 시작했습니다.</p>
-        <dl class="facts">
-          <div class="wide"><dt>출발 시각</dt><dd>09:00 · 10:00 · 11:00 · 12:00 · 13:30 · 14:30 · 15:30 · 16:30 · 17:30<small>5~10월 주말과 공휴일은 18:30 추가</small></dd></div>
-          <div><dt>요금</dt><dd>2인승 40,000원<br>4인승 56,000원</dd></div>
-          <div><dt>예약</dt><dd>누리집에서 미리 예약<small>당일 예약은 안 되고, 현장 구매는 선착순</small></dd></div>
-          <div><dt>탑승장</dt><dd>신동면 김유정로 1383 (김유정역)</dd></div>
-          <div><dt>문의</dt><dd><a href="tel:0332451000">033-245-1000</a> · <a href="https://www.railpark.co.kr/" target="_blank" rel="noopener">railpark.co.kr</a></dd></div>
-        </dl>
+        <div class="sub">
+          <div class="sub-text">
+            <p>편도 코스라서 김유정역까지는 무료 셔틀버스로 돌아갑니다. 2012년 8월에 운행을 시작했습니다.</p>
+          </div>
+          <table class="info">
+            <tr><th scope="row">출발 시각</th><td>09:00 · 10:00 · 11:00 · 12:00 · 13:30 · 14:30 · 15:30 · 16:30 · 17:30<small>5~10월 주말과 공휴일은 18:30 추가</small></td></tr>
+            <tr><th scope="row">요금</th><td>2인승 40,000원<br>4인승 56,000원</td></tr>
+            <tr><th scope="row">예약</th><td>누리집에서 미리 예약<small>당일 예약은 안 되고, 현장 구매는 선착순</small></td></tr>
+            <tr><th scope="row">탑승장</th><td>신동면 김유정로 1383 (김유정역)</td></tr>
+            <tr><th scope="row">문의</th><td><a href="tel:0332451000">033-245-1000</a><br><a href="https://www.railpark.co.kr/" target="_blank" rel="noopener">railpark.co.kr</a></td></tr>
+          </table>
+        </div>
       </article>
 
-      <article class="spot spot-photo" id="deungseon">
-        <figure>
+      <article class="place" id="deungseon">
+        <figure class="photo">
           <img src="images/samaksan.jpg" width="1280" height="960" loading="lazy" alt="소나무가 자라는 삼악산의 바위 봉우리">
           <figcaption>삼악산 정상부 (2023년 12월)</figcaption>
         </figure>
         <h3>등선폭포와 삼악산</h3>
-        <p class="lead">강촌유원지에서 동쪽으로 2km쯤, 등선폭포를 지나 삼악산으로 오르는 길이 이어집니다.</p>
-
-        <div class="part">
-          <h4>등선폭포</h4>
-          <p>주변의 승학폭포, 백련폭포, 비룡폭포 등과 함께 ‘등선 8경’을 이룹니다.</p>
-          <dl class="facts">
-            <div><dt>주소</dt><dd>서면 덕두원리 118-2</dd></div>
-            <div><dt>문의</dt><dd><a href="tel:0332622215">033-262-2215</a></dd></div>
-            <div class="wide"><dt>입장료</dt><dd>2,000원<small>입장하면 춘천사랑상품권 2,000원 제공 · 춘천시민, 경로, 장애인, 국가유공자 등 면제</small></dd></div>
-          </dl>
+        <p class="sum">강촌유원지에서 동쪽으로 2km쯤, 등선폭포를 지나 삼악산으로 오르는 길이 이어집니다.</p>
+        <div class="sub">
+          <div class="sub-text">
+            <h4>등선폭포</h4>
+            <p>주변의 승학폭포, 백련폭포, 비룡폭포 등과 함께 ‘등선 8경’을 이룹니다.</p>
+          </div>
+          <table class="info">
+            <tr><th scope="row">주소</th><td>서면 덕두원리 118-2</td></tr>
+            <tr><th scope="row">입장료</th><td>2,000원<small>입장하면 춘천사랑상품권 2,000원 제공 · 춘천시민, 경로, 장애인, 국가유공자 등 면제</small></td></tr>
+            <tr><th scope="row">문의</th><td><a href="tel:0332622215">033-262-2215</a></td></tr>
+          </table>
         </div>
-
-        <div class="part">
-          <h4>삼악산</h4>
-          <p>용화봉(654m), 등선봉(632m), 청운봉(546m) 세 봉우리가 있어 삼악산이라 부르고, 1973년 강원도 기념물로 지정됐습니다.</p>
-          <dl class="facts">
-            <div><dt>높이</dt><dd>654m (용화봉)</dd></div>
-            <div><dt>위치</dt><dd>춘천시 서면</dd></div>
-          </dl>
+        <div class="sub">
+          <div class="sub-text">
+            <h4>삼악산</h4>
+            <p>용화봉(654m), 등선봉(632m), 청운봉(546m) 세 봉우리가 있어 삼악산이라 부르고, 1973년 강원도 기념물로 지정됐습니다.</p>
+          </div>
+          <table class="info">
+            <tr><th scope="row">높이</th><td>654m (용화봉)</td></tr>
+            <tr><th scope="row">위치</th><td>춘천시 서면</td></tr>
+          </table>
         </div>
       </article>
 
-      <article class="spot" id="elysian">
+      <article class="place" id="elysian">
         <h3>엘리시안 강촌</h3>
-        <p class="lead">북한강변길의 리조트로, 서울에서 가까운 스키장으로 알려져 있습니다.</p>
-        <p>스키장과 골프장(강촌 컨트리클럽), 콘도, 수영장, 캠핑장이 있습니다. 지난 2025~26 시즌에는 2025년 12월 6일에 스키장을 열었습니다.</p>
-        <dl class="facts">
-          <div><dt>주소</dt><dd>남산면 북한강변길 688</dd></div>
-          <div><dt>가까운 역</dt><dd>경춘선 백양리역</dd></div>
-          <div><dt>문의</dt><dd><a href="tel:0332602000">033-260-2000</a> · <a href="https://www.elysian.co.kr/" target="_blank" rel="noopener">elysian.co.kr</a></dd></div>
-          <div><dt>올겨울 개장</dt><dd>리조트 공지에서 확인</dd></div>
-        </dl>
+        <p class="sum">북한강변길의 리조트로, 서울에서 가까운 스키장으로 알려져 있습니다.</p>
+        <div class="sub">
+          <div class="sub-text">
+            <p>스키장과 골프장(강촌 컨트리클럽), 콘도, 수영장, 캠핑장이 있습니다. 지난 2025~26 시즌에는 2025년 12월 6일에 스키장을 열었습니다.</p>
+          </div>
+          <table class="info">
+            <tr><th scope="row">주소</th><td>남산면 북한강변길 688</td></tr>
+            <tr><th scope="row">가까운 역</th><td>경춘선 백양리역</td></tr>
+            <tr><th scope="row">문의</th><td><a href="tel:0332602000">033-260-2000</a><br><a href="https://www.elysian.co.kr/" target="_blank" rel="noopener">elysian.co.kr</a></td></tr>
+            <tr><th scope="row">올겨울 개장</th><td>리조트 공지에서 확인</td></tr>
+          </table>
+        </div>
       </article>
     </section>
 
-    <section id="map" class="map-section">
+    <section id="map">
       <h2>지도</h2>
-      <div class="map-card"><div id="leaflet" class="map" role="region" aria-label="강촌 지도"></div></div>
+      <div id="leaflet" class="map" role="region" aria-label="강촌 지도"></div>
       <p class="map-hint">붉은 점선은 레일바이크가 달리는 옛 경춘선 철길입니다. 지도를 누르면 확대·이동할 수 있습니다.</p>
     </section>
 
-    <section id="route" class="route">
+    <section id="route">
       <h2>오는 길</h2>
-      <div class="route-grid">
-        <dl class="plain">
-          <dt>기차</dt><dd>수도권 전철 경춘선을 타고 강촌역에서 내립니다.</dd>
-          <dt>자동차</dt><dd>서울양양고속도로 강촌IC로 나옵니다.</dd>
-          <dt>강촌역에서</dt><dd>옛 강촌역 일대까지는 600m쯤, 구곡폭포까지는 걸어서 1시간쯤 걸립니다.</dd>
-          <dt>레일바이크</dt><dd>춘천 방향으로 한 정거장 더 가서 김유정역에서 탑니다.</dd>
-          <dt>엘리시안 강촌</dt><dd>경춘선 백양리역이 가깝습니다.</dd>
-        </dl>
-        <figure>
+      <div class="two">
+        <table class="rows">
+          <tr><th scope="row">기차</th><td>수도권 전철 경춘선을 타고 강촌역에서 내립니다.</td></tr>
+          <tr><th scope="row">자동차</th><td>서울양양고속도로 강촌IC로 나옵니다.</td></tr>
+          <tr><th scope="row">강촌역에서</th><td>옛 강촌역 일대까지는 600m쯤, 구곡폭포까지는 걸어서 1시간쯤 걸립니다.</td></tr>
+          <tr><th scope="row">레일바이크</th><td>춘천 방향으로 한 정거장 더 가서 김유정역에서 탑니다.</td></tr>
+          <tr><th scope="row">엘리시안 강촌</th><td>경춘선 백양리역이 가깝습니다.</td></tr>
+        </table>
+        <figure class="photo">
           <img src="images/gangchon-station.jpg" width="1280" height="960" loading="lazy" alt="둥근 유리 외벽에 강촌역 간판이 달린 역 건물과 넓은 광장">
           <figcaption>지금의 강촌역 (2023년 12월)</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="story" class="story">
+    <section id="story">
       <h2>지나온 길</h2>
-      <div class="story-grid">
-        <ol class="years">
-          <li><b>1939</b>경춘선 강촌역이 강촌리에서 영업을 시작합니다.</li>
-          <li><b>1969</b>노래 ‘강촌에 살고 싶네’가 나옵니다.</li>
-          <li><b>1972</b>길이 277m의 옛 출렁다리가 놓입니다.</li>
-          <li><b>1970~80년대</b>강촌유원지 일대가 대학생 MT 명소로 이름을 알립니다.</li>
-          <li><b>1985</b>새 강촌교가 생긴 뒤 안전 문제로 옛 출렁다리를 철거합니다.</li>
-          <li><b>2005</b>‘강촌에 살고 싶네’ 노래비가 세워집니다.</li>
-          <li><b>2010</b>경춘선 복선전철이 개통하고 강촌역이 방곡리로 옮겨 갑니다. 역이 강가를 떠나고 젊은 여행객이 레포츠 시설 등으로 발길을 돌리면서 유원지 상권은 크게 줄어듭니다.</li>
-          <li><b>2012</b>옛 철길에서 레일바이크 운행이 시작됩니다.</li>
-          <li><b>2016</b>강촌천 위에 출렁다리가 다시 놓입니다.</li>
-          <li><b>2026</b>출렁다리 옆에 물깨말 정원이 문을 엽니다.</li>
-        </ol>
-        <figure>
+      <div class="two">
+        <table class="rows years">
+          <tr><th scope="row">1939</th><td>경춘선 강촌역이 강촌리에서 영업을 시작합니다.</td></tr>
+          <tr><th scope="row">1969</th><td>노래 ‘강촌에 살고 싶네’가 나옵니다.</td></tr>
+          <tr><th scope="row">1972</th><td>길이 277m의 옛 출렁다리가 놓입니다.</td></tr>
+          <tr><th scope="row">1970~80년대</th><td>강촌유원지 일대가 대학생 MT 명소로 이름을 알립니다.</td></tr>
+          <tr><th scope="row">1985</th><td>새 강촌교가 생긴 뒤 안전 문제로 옛 출렁다리를 철거합니다.</td></tr>
+          <tr><th scope="row">2005</th><td>‘강촌에 살고 싶네’ 노래비가 세워집니다.</td></tr>
+          <tr><th scope="row">2010</th><td>경춘선 복선전철이 개통하고 강촌역이 방곡리로 옮겨 갑니다. 역이 강가를 떠나고 젊은 여행객이 레포츠 시설 등으로 발길을 돌리면서 유원지 상권은 크게 줄어듭니다.</td></tr>
+          <tr><th scope="row">2012</th><td>옛 철길에서 레일바이크 운행이 시작됩니다.</td></tr>
+          <tr><th scope="row">2016</th><td>강촌천 위에 출렁다리가 다시 놓입니다.</td></tr>
+          <tr><th scope="row">2026</th><td>출렁다리 옆에 물깨말 정원이 문을 엽니다.</td></tr>
+        </table>
+        <figure class="photo">
           <img src="images/gangchon-winter-2008.jpg" width="1280" height="960" loading="lazy" alt="눈 덮인 강변과 산 사이로 지나가는 붉은 철교">
           <figcaption>2008년 12월, 눈 내린 강촌</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="ideas" class="ideas">
+    <section id="ideas">
       <h2>강촌에 더하고 싶은 서비스</h2>
-      <p class="section-lead">아래 두 가지는 지금 강촌에 있는 서비스가 아니라, 강촌을 조사하면서 있으면 좋겠다고 생각한 IT 서비스 아이디어입니다. 어떻게 쓰일지 직접 눌러 볼 수 있게 체험판을 함께 만들었습니다.</p>
+      <p class="sec-lead">아래 두 가지는 지금 강촌에 있는 서비스가 아니라, 강촌을 조사하면서 있으면 좋겠다고 생각한 IT 서비스 아이디어입니다. 어떻게 쓰일지 직접 눌러 볼 수 있게 체험판을 함께 만들었습니다.</p>
 
-      <article class="spot idea" id="idea-course">
+      <article class="place" id="idea-course">
         <h3>강촌 코스 추천</h3>
-        <p class="lead">머무는 시간과 하고 싶은 것을 고르면, 강촌의 가볼 곳을 동선에 맞게 이어 코스로 짜 주는 서비스입니다.</p>
-
-        <div class="part">
-          <h4>왜 필요할까</h4>
-          <p>강촌의 가볼 곳은 서로 꽤 떨어져 있습니다. 옛 강촌역 일대는 강촌역에서 600m쯤이지만 구곡폭포는 걸어서 1시간쯤 걸리고, 레일바이크는 한 정거장 떨어진 김유정역에서 탑니다. 레일바이크는 당일 예약도 안 되기 때문에, 처음 오는 사람은 무엇을 어떤 순서로 볼지 미리 정해 두는 것이 좋습니다.</p>
-        </div>
-
-        <div class="part">
-          <h4>어떻게 동작할까</h4>
-          <p>고른 장소를 동선에 맞는 순서로 줄 세우고, 장소 사이의 거리와 요금을 붙여 보여 줍니다. 반나절이면 두 곳까지만 넣어 무리하지 않게 합니다.</p>
-          <dl class="facts">
-            <div><dt>쓰는 기술</dt><dd>추천 규칙(알고리즘), 위치 정보(GPS), 지도 길찾기</dd></div>
-            <div><dt>여는 방법</dt><dd>강촌역 안내판의 QR 코드를 휴대폰으로 찍기</dd></div>
-            <div class="wide"><dt>앞으로 더할 것</dt><dd>경춘선 열차 시간표와 레일바이크 남은 자리를 함께 보여 주기</dd></div>
-          </dl>
-        </div>
-
-        <div class="part">
-          <h4>체험해 보기</h4>
-          <div class="demo">
-            <form class="planner" id="planner">
-              <fieldset>
-                <legend>머무는 시간</legend>
-                <div class="opts">
-                  <label class="opt"><input type="radio" name="time" value="half" checked>반나절</label>
-                  <label class="opt"><input type="radio" name="time" value="day">하루</label>
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend>하고 싶은 것 <span class="hint" id="pick-hint">반나절은 두 가지까지 고를 수 있어요.</span></legend>
-                <div class="opts">
-                  <label class="opt"><input type="checkbox" name="want" value="railbike">레일바이크 타기</label>
-                  <label class="opt"><input type="checkbox" name="want" value="river" checked>강가 산책하기</label>
-                  <label class="opt"><input type="checkbox" name="want" value="mountain">삼악산 오르기</label>
-                  <label class="opt"><input type="checkbox" name="want" value="falls">구곡폭포 보기</label>
-                  <label class="opt"><input type="checkbox" name="want" value="ski">스키 타기 (겨울)</label>
-                </div>
-              </fieldset>
-            </form>
-            <div class="plan-out" id="plan-out" aria-live="polite"></div>
+        <p class="sum">머무는 시간과 하고 싶은 것을 고르면, 강촌의 가볼 곳을 동선에 맞게 이어 코스로 짜 주는 서비스입니다.</p>
+        <div class="sub">
+          <div class="sub-text">
+            <h4>왜 필요할까</h4>
+            <p>강촌의 가볼 곳은 서로 꽤 떨어져 있습니다. 옛 강촌역 일대는 강촌역에서 600m쯤이지만 구곡폭포는 걸어서 1시간쯤 걸리고, 레일바이크는 한 정거장 떨어진 김유정역에서 탑니다. 레일바이크는 당일 예약도 안 되기 때문에, 처음 오는 사람은 무엇을 어떤 순서로 볼지 미리 정해 두는 것이 좋습니다.</p>
+            <h4>어떻게 동작할까</h4>
+            <p>고른 장소를 동선에 맞는 순서로 줄 세우고, 장소 사이의 거리와 요금을 붙여 보여 줍니다. 반나절이면 두 곳까지만 넣어 무리하지 않게 합니다.</p>
           </div>
+          <table class="info">
+            <tr><th scope="row">쓰는 기술</th><td>추천 규칙(알고리즘), 위치 정보(GPS), 지도 길찾기</td></tr>
+            <tr><th scope="row">여는 방법</th><td>강촌역 안내판의 QR 코드를 휴대폰으로 찍기</td></tr>
+            <tr><th scope="row">더할 것</th><td>경춘선 열차 시간표와 레일바이크 남은 자리를 함께 보여 주기</td></tr>
+          </table>
+        </div>
+
+        <div class="try">
+          <h4>체험해 보기</h4>
+          <form class="planner" id="planner">
+            <fieldset>
+              <legend>머무는 시간</legend>
+              <div class="switch">
+                <label><input type="radio" name="time" value="half" checked><span>반나절</span></label>
+                <label><input type="radio" name="time" value="day"><span>하루</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>하고 싶은 것</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="want" value="railbike">레일바이크 타기</label>
+                <label><input type="checkbox" name="want" value="river" checked>강가 산책하기</label>
+                <label><input type="checkbox" name="want" value="mountain">삼악산 오르기</label>
+                <label><input type="checkbox" name="want" value="falls">구곡폭포 보기</label>
+                <label><input type="checkbox" name="want" value="ski">스키 타기 (겨울)</label>
+              </div>
+              <p class="hint" id="pick-hint">반나절은 두 가지까지 고를 수 있어요.</p>
+            </fieldset>
+          </form>
+          <div class="plan-out" id="plan-out" aria-live="polite"></div>
         </div>
       </article>
 
-      <article class="spot idea" id="idea-ar">
+      <article class="place" id="idea-ar">
         <h3>옛 강촌역 AR 안내</h3>
-        <p class="lead">옛 강촌역 자리에서 휴대폰 카메라를 비추면, 기차가 서던 시절의 사진을 지금 풍경 위에 겹쳐 보여 주는 증강현실(AR) 서비스입니다.</p>
-
-        <div class="part">
-          <h4>왜 필요할까</h4>
-          <p>강촌역은 1939년부터 2010년까지 북한강 가에 있었고, 1970~80년대에는 대학생들이 기차를 타고 MT를 오던 곳이었습니다. 2010년 복선전철이 놓이면서 역은 600m쯤 떨어진 새 자리로 옮겨 갔고, 지금 옛 강촌역에는 경춘선 열차 대신 레일바이크 낭만열차가 도착합니다. 옛 역을 찾은 사람이 그 자리에서 기차가 서던 시절을 직접 볼 수 있으면 좋겠다고 생각했습니다.</p>
+        <p class="sum">옛 강촌역 자리에서 휴대폰 카메라를 비추면, 기차가 서던 시절의 사진을 지금 풍경 위에 겹쳐 보여 주는 증강현실(AR) 서비스입니다.</p>
+        <div class="sub">
+          <div class="sub-text">
+            <h4>왜 필요할까</h4>
+            <p>강촌역은 1939년부터 2010년까지 북한강 가에 있었고, 1970~80년대에는 대학생들이 기차를 타고 MT를 오던 곳이었습니다. 2010년 복선전철이 놓이면서 역은 600m쯤 떨어진 새 자리로 옮겨 갔고, 지금 옛 강촌역에는 경춘선 열차 대신 레일바이크 낭만열차가 도착합니다. 옛 역을 찾은 사람이 그 자리에서 기차가 서던 시절을 직접 볼 수 있으면 좋겠다고 생각했습니다.</p>
+            <h4>어떻게 동작할까</h4>
+            <p>휴대폰의 위치(GPS)와 방향 센서로 지금 어디를 보고 있는지 알아낸 뒤, 그 자리에서 찍힌 옛 사진을 카메라 화면 위에 겹쳐 보여 줍니다. 사진 속 번호를 누르면 설명이 나옵니다.</p>
+          </div>
+          <table class="info">
+            <tr><th scope="row">쓰는 기술</th><td>증강현실(AR), 위치 정보(GPS), 방향 센서</td></tr>
+            <tr><th scope="row">쓰는 곳</th><td>옛 강촌역 일대 (레일바이크 도착 뒤)</td></tr>
+            <tr><th scope="row">더할 것</th><td>연도를 고르면 그해의 사진과 이야기로 바뀌기 (1939년 역 개업, 1972년 출렁다리, 2012년 레일바이크)</td></tr>
+          </table>
         </div>
 
-        <div class="part">
-          <h4>어떻게 동작할까</h4>
-          <p>휴대폰의 위치(GPS)와 방향 센서로 지금 어디를 보고 있는지 알아낸 뒤, 그 자리에서 찍힌 옛 사진을 카메라 화면 위에 겹쳐 보여 줍니다. 사진 속 번호를 누르면 설명이 나옵니다.</p>
-          <dl class="facts">
-            <div><dt>쓰는 기술</dt><dd>증강현실(AR), 위치 정보(GPS), 방향 센서</dd></div>
-            <div><dt>쓰는 곳</dt><dd>옛 강촌역 일대 (레일바이크 도착 뒤)</dd></div>
-            <div class="wide"><dt>앞으로 더할 것</dt><dd>연도를 고르면 그해의 사진과 이야기로 바뀌기 (1939년 역 개업, 1972년 출렁다리, 2012년 레일바이크)</dd></div>
-          </dl>
-        </div>
-
-        <div class="part">
+        <div class="try">
           <h4>체험해 보기</h4>
-          <p class="demo-note">카메라를 켜면 지금 휴대폰에 보이는 장면 위에 1984년 사진이 겹쳐집니다. 막대를 움직여 옛 사진을 흐리게 하거나 진하게 해 보세요.</p>
-          <div class="demo ar">
+          <p class="try-note">카메라를 켜면 지금 휴대폰에 보이는 장면 위에 1984년 사진이 겹쳐집니다. 막대를 움직여 옛 사진을 흐리게 하거나 진하게 해 보세요.</p>
+          <div class="ar">
             <div class="ar-view" id="ar-view">
               <p class="ar-empty">카메라가 꺼져 있어요</p>
               <video id="ar-video" playsinline muted hidden></video>
@@ -309,7 +314,7 @@
               <button type="button" class="pin" style="left:84%;top:52%" data-pin="2" aria-label="3번 설명 보기">3</button>
             </div>
             <div class="ar-side">
-              <button type="button" class="btn-main" id="ar-cam">카메라 켜기</button>
+              <button type="button" class="btn" id="ar-cam">카메라 켜기</button>
               <label class="ar-label" for="ar-mix">옛 사진 겹치기 <output id="ar-mix-out" for="ar-mix">100%</output></label>
               <input type="range" id="ar-mix" min="0" max="100" step="1" value="100">
               <div class="ar-ends" aria-hidden="true"><span>지금</span><span>1984년</span></div>
@@ -318,7 +323,7 @@
                 <p>번호마다 그 자리의 이야기가 나옵니다.</p>
               </div>
               <p class="ar-status" id="ar-status" role="status"></p>
-              <p class="small-note">카메라 화면은 이 기기에서만 보이고, 저장하거나 어디로 보내지 않습니다.</p>
+              <p class="fine">카메라 화면은 이 기기에서만 보이고, 저장하거나 어디로 보내지 않습니다.</p>
             </div>
           </div>
         </div>
@@ -338,8 +343,8 @@
   <h2 id="leave-title" tabindex="-1" autofocus>외부 사이트로 이동할까요?</h2>
   <p class="ask-url" id="leave-url"></p>
   <div class="ask-btns">
-    <button type="button" class="btn-plain" data-leave-cancel>취소</button>
-    <button type="button" class="btn-main" data-leave-go>이동</button>
+    <button type="button" class="btn-line" data-leave-cancel>취소</button>
+    <button type="button" class="btn" data-leave-go>이동</button>
   </div>
 </dialog>
 
@@ -352,7 +357,7 @@
     </button>
   </div>
   <div class="credits-body">
-    <p class="credits-lead">이 페이지의 내용은 아래 자료에서 확인한 사실만 담았습니다. 정보 확인일은 2026년 11월 27일이며, 춘천시 공식 누리집이 아닙니다.</p>
+    <p>이 페이지의 내용은 아래 자료에서 확인한 사실만 담았습니다. 정보 확인일은 2026년 11월 27일이며, 춘천시 공식 누리집이 아닙니다.</p>
 
     <h3>내용 출처</h3>
     <dl class="cite">
@@ -407,7 +412,7 @@
 
     <h3>사진</h3>
     <p class="small">모두 위키미디어 공용의 사진이며, 크기만 줄여서 사용했습니다.</p>
-    <table class="photo-table">
+    <table class="credit-table">
       <thead><tr><th scope="col">사진</th><th scope="col">촬영</th><th scope="col">라이선스</th></tr></thead>
       <tbody>
         <tr><td><a href="https://commons.wikimedia.org/wiki/File:Front_of_the_Gangchon_Station_with_Bidulgi_Train_1984.jpg" target="_blank" rel="noopener">옛 강촌역과 비둘기호 (1984)</a></td><td>Konarail</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a></td></tr>
@@ -419,25 +424,25 @@
     </table>
 
     <h3>지도</h3>
-    <ul class="small-list">
+    <ul class="credit-list">
       <li>지도 그림과 위치 데이터: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 기여자</a> (ODbL)</li>
       <li>등선폭포 좌표: <a href="https://www.wikidata.org/wiki/Q27308546" target="_blank" rel="noopener">위키데이터</a> (CC0)</li>
     </ul>
 
     <h3>오픈 소스</h3>
-    <ul class="small-list">
+    <ul class="credit-list">
       <li><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> 1.9.4 · 지도 표시 · <a href="https://github.com/Leaflet/Leaflet/blob/main/LICENSE" target="_blank" rel="noopener">BSD 2-Clause</a></li>
     </ul>
 
-    <h3>글꼴 (눈누)</h3>
-    <ul class="small-list">
+    <h3>글꼴</h3>
+    <ul class="credit-list">
       <li><a href="https://noonnu.cc/font_page/802" target="_blank" rel="noopener">강원교육모두체</a> · 강원도교육청 × 헤움디자인 · 제목에 사용 · 무료, 웹 임베딩 허용 (글꼴 판매 금지)</li>
-      <li><a href="https://noonnu.cc/font_page/487" target="_blank" rel="noopener">마루 부리</a> · 네이버 · 본문에 사용 · 무료, 웹 임베딩 허용 (글꼴 판매 금지). 이 페이지에는 네이버에서 제공한 나눔글꼴이 적용되어 있습니다.</li>
+      <li><a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">Pretendard</a> · 길형진 · 본문에 사용 · <a href="https://github.com/orioncactus/pretendard/blob/main/LICENSE" target="_blank" rel="noopener">SIL 오픈 폰트 라이선스 1.1</a></li>
     </ul>
   </div>
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="main.js?v=11"></script>
+<script src="main.js?v=12"></script>
 </body>
 </html>

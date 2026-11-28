@@ -5,7 +5,7 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
   /* ── 목차: 지금 보고 있는 곳을 파란 글씨로 표시 ── */
-  var links = $$('.toc-panel a');
+  var links = $$('.toc-list a');
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   var tocBtn = $('.toc-btn');
   var ticking = false;
@@ -149,16 +149,16 @@
         planOut.innerHTML = '<p class="plan-empty">하고 싶은 것을 하나 이상 골라 주세요.</p>';
         return;
       }
-      var html = '<p class="plan-head"><b>' + (day ? '하루' : '반나절') + ' 코스</b> · ' + picked.length + '곳</p><ol class="plan">' +
-        '<li class="plan-start"><span class="plan-no">출발</span><div><b>경춘선 강촌역</b><p>자동차라면 서울양양고속도로 강촌IC로 나옵니다.</p></div></li>';
+      // 결과는 정류장처럼 세로 선 위에 차례로 놓습니다.
+      var html = '<p class="plan-head"><b>' + (day ? '하루' : '반나절') + ' 코스</b>' + picked.length + '곳</p><ol class="stops">' +
+        '<li class="start"><b>경춘선 강촌역에서 출발</b><p>자동차라면 서울양양고속도로 강촌IC로 나옵니다.</p></li>';
       picked.forEach(function (k, i) {
         var s = stepFor(k, picked[i - 1] || null, picked[i + 1] || null, day);
-        html += '<li><span class="plan-no">' + (i + 1) + '</span><div>' +
-          '<b><a href="' + s.href + '">' + esc(s.name) + '</a></b>' +
-          '<p><span class="k">가는 길</span>' + esc(s.go) + '</p>' +
-          '<p><span class="k">할 것</span>' + esc(s.todo) + '</p>' +
-          '<p><span class="k">요금</span>' + esc(s.fee) + '</p>' +
-          '</div></li>';
+        html += '<li><b><a href="' + s.href + '">' + esc(s.name) + '</a></b><dl>' +
+          '<dt>가는 길</dt><dd>' + esc(s.go) + '</dd>' +
+          '<dt>할 것</dt><dd>' + esc(s.todo) + '</dd>' +
+          '<dt>요금</dt><dd>' + esc(s.fee) + '</dd>' +
+          '</dl></li>';
       });
       html += '</ol><p class="plan-note">거리와 요금은 이 페이지에 적힌 정보(2026년 11월 27일 확인)로 짰습니다. 실제 서비스라면 열차 시간표와 레일바이크 남은 자리도 함께 보여 줍니다.</p>';
       planOut.innerHTML = html;
@@ -282,7 +282,7 @@
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자'
   }).addTo(map);
-  L.polyline(rail, { color: '#b4471f', weight: 4, opacity: .9, dashArray: '7 6' })
+  L.polyline(rail, { color: '#c23b2a', weight: 4, opacity: .9, dashArray: '7 6' })
     .bindPopup('<b>레일바이크 철길</b>옛 경춘선 철길')
     .addTo(map);
 
@@ -291,8 +291,8 @@
     var off = s.dir === 'left' ? [-8, 0] : s.dir === 'top' ? [0, -8] : [8, 0];
     L.circleMarker([s.lat, s.lng], {
       radius: s.st ? 6 : 7, weight: 2, fillOpacity: 1,
-      color: s.st ? '#1b1e22' : '#ffffff',
-      fillColor: s.st ? '#ffffff' : '#2a64c5'
+      color: s.st ? '#18201f' : '#ffffff',
+      fillColor: s.st ? '#ffffff' : '#1d6273'
     })
       .bindTooltip(s.t, { permanent: true, direction: s.dir, offset: off, className: 'lbl' })
       .bindPopup('<b>' + s.t + '</b>' + s.d)
