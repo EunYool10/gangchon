@@ -81,6 +81,181 @@
     window.open(leaveUrl, '_blank', 'noopener');
   });
 
+  /* ── 아이디어 1: 강촌 코스 추천 (체험판) ── */
+  // 거리·시간·요금은 모두 위 '가볼 곳'에 적힌 정보만 씁니다.
+  var ORDER = ['railbike', 'river', 'mountain', 'falls', 'ski'];
+  var HALF_MAX = 2;
+
+  function stepFor(key, prev, next, day) {
+    switch (key) {
+      case 'railbike': return {
+        name: '강촌레일파크', href: '#railpark',
+        go: '강촌역에서 경춘선을 타고 춘천 방향으로 한 정거장 가서 김유정역에서 내립니다.',
+        todo: '옛 경춘선 철길을 레일바이크로 6km 달리고, 중간휴게소에서 낭만열차로 갈아타 2.5km를 더 가면 옛 강촌역에 도착합니다.' +
+          (next ? '' : ' 편도 코스라서 김유정역까지는 무료 셔틀버스로 돌아갑니다.'),
+        fee: '2인승 40,000원 · 4인승 56,000원 · 누리집에서 미리 예약 (당일 예약은 안 됨)'
+      };
+      case 'river': return {
+        name: '옛 강촌역 일대', href: '#oldstation',
+        go: prev === 'railbike' ? '레일바이크가 도착하는 옛 강촌역에서 바로 이어집니다.' : '강촌역에서 600m쯤 걸어갑니다.',
+        todo: '출렁다리를 건너 보고, 버튼을 누르면 노래가 나오는 ‘강촌에 살고 싶네’ 노래비와 물깨말 정원을 둘러봅니다.' +
+          (day && next !== 'ski' ? ' 더 걷고 싶다면 북한강 물새길(옛 강촌역 → 백양리역, 2.1km, 한 시간쯤)도 좋습니다.' : ''),
+        fee: '입장료 없음'
+      };
+      case 'mountain': return {
+        name: '등선폭포와 삼악산', href: '#deungseon',
+        go: (prev === 'railbike' || prev === 'river')
+          ? '강촌유원지(옛 강촌역 일대)에서 동쪽으로 2km쯤 가면 등선폭포가 나옵니다.'
+          : '강촌역에서 옛 강촌역 일대(600m쯤)를 지나 동쪽으로 2km쯤 가면 등선폭포가 나옵니다.',
+        todo: '등선폭포는 주변 폭포들과 함께 ‘등선 8경’을 이룹니다. 폭포를 지나 삼악산으로 오르는 길이 이어지고, 가장 높은 봉우리는 용화봉(654m)입니다.',
+        fee: '등선폭포 입장료 2,000원 (입장하면 춘천사랑상품권 2,000원 제공)'
+      };
+      case 'falls': return {
+        name: day ? '구곡폭포와 문배마을' : '구곡폭포', href: '#gugok',
+        go: prev ? '강촌역 쪽으로 돌아와, 강촌역에서 걸어서 1시간쯤 갑니다.' : '강촌역에서 걸어서 1시간쯤 걸립니다.',
+        todo: '아홉 굽이를 돌아 떨어지는 높이 약 50m의 폭포입니다.' +
+          (day ? ' 폭포 입구에서 능선길로 40분 안팎 오르면 옛 화전민 마을인 문배마을이 나오고, 마을 식당에서 산채비빔밥과 토종닭 요리를 먹을 수 있습니다.' : ''),
+        fee: '구곡폭포 입장료 2,000원'
+      };
+      case 'ski': return {
+        name: '엘리시안 강촌', href: '#elysian',
+        go: (prev === 'river' && day)
+          ? '옛 강촌역에서 북한강 물새길(2.1km, 한 시간쯤)을 걸으면 백양리역에 닿고, 엘리시안 강촌은 백양리역에서 가깝습니다.'
+          : '경춘선 백양리역에서 가깝습니다.',
+        todo: '스키장과 콘도, 수영장이 있는 리조트입니다. 스키장을 여는 날은 리조트 공지에서 확인하세요.',
+        fee: '요금은 리조트 누리집에서 확인'
+      };
+    }
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var planner = $('#planner');
+  var planOut = $('#plan-out');
+  if (planner && planOut) {
+    var wants = $$('input[name="want"]', planner);
+    var hint = $('#pick-hint');
+
+    var renderPlan = function (note) {
+      var day = planner.querySelector('input[name="time"]:checked').value === 'day';
+      var picked = ORDER.filter(function (k) { return wants.some(function (w) { return w.value === k && w.checked; }); });
+
+      // 반나절은 두 가지까지: 다 고르면 나머지는 잠시 막아 둡니다.
+      var full = !day && picked.length >= HALF_MAX;
+      wants.forEach(function (w) { w.disabled = full && !w.checked; });
+      hint.textContent = note || (day ? '여러 개 고를 수 있어요.' : '반나절은 두 가지까지 고를 수 있어요.');
+
+      if (!picked.length) {
+        planOut.innerHTML = '<p class="plan-empty">하고 싶은 것을 하나 이상 골라 주세요.</p>';
+        return;
+      }
+      var html = '<p class="plan-head"><b>' + (day ? '하루' : '반나절') + ' 코스</b> · ' + picked.length + '곳</p><ol class="plan">' +
+        '<li class="plan-start"><span class="plan-no">출발</span><div><b>경춘선 강촌역</b><p>자동차라면 서울양양고속도로 강촌IC로 나옵니다.</p></div></li>';
+      picked.forEach(function (k, i) {
+        var s = stepFor(k, picked[i - 1] || null, picked[i + 1] || null, day);
+        html += '<li><span class="plan-no">' + (i + 1) + '</span><div>' +
+          '<b><a href="' + s.href + '">' + esc(s.name) + '</a></b>' +
+          '<p><span class="k">가는 길</span>' + esc(s.go) + '</p>' +
+          '<p><span class="k">할 것</span>' + esc(s.todo) + '</p>' +
+          '<p><span class="k">요금</span>' + esc(s.fee) + '</p>' +
+          '</div></li>';
+      });
+      html += '</ol><p class="plan-note">거리와 요금은 이 페이지에 적힌 정보(2026년 11월 27일 확인)로 짰습니다. 실제 서비스라면 열차 시간표와 레일바이크 남은 자리도 함께 보여 줍니다.</p>';
+      planOut.innerHTML = html;
+    };
+
+    planner.addEventListener('submit', function (e) { e.preventDefault(); });
+    planner.addEventListener('change', function (e) {
+      var note = '';
+      // 하루 → 반나절로 바꿨을 때 세 개 이상 골라 두었다면 앞의 두 개만 남깁니다.
+      if (e.target.name === 'time' && e.target.value === 'half') {
+        var kept = 0;
+        ORDER.forEach(function (k) {
+          var w = wants.filter(function (x) { return x.value === k; })[0];
+          if (w.checked && ++kept > HALF_MAX) { w.checked = false; note = '반나절이라 앞의 두 가지만 남겼어요.'; }
+        });
+      }
+      renderPlan(note);
+    });
+    renderPlan();
+  }
+
+  /* ── 아이디어 2: 옛 강촌역 AR 안내 (체험판) ── */
+  var arView = $('#ar-view');
+  if (arView) {
+    var PINS = [
+      { t: '비둘기호 열차', d: '1984년 6월, 강촌역 앞을 지나던 비둘기호 열차입니다. 1939년부터 2010년까지 이 강가의 역에 경춘선 열차가 섰습니다.' },
+      { t: '옛 강촌역 앞', d: '1970~80년대 대학생들이 기차를 타고 MT를 오던 강촌역 앞입니다. 2010년 역이 600m쯤 떨어진 새 자리로 옮겨 간 뒤, 지금은 레일바이크 낭만열차가 옛 강촌역에 도착합니다.' },
+      { t: '북한강', d: '강촌을 감싸고 흐르는 북한강입니다. 강촌의 옛 이름 ‘물깨말’은 물가에 있는 마을이라는 뜻입니다.' }
+    ];
+    var video = $('#ar-video');
+    var photo = $('#ar-photo');
+    var mix = $('#ar-mix');
+    var mixOut = $('#ar-mix-out');
+    var camBtn = $('#ar-cam');
+    var arStatus = $('#ar-status');
+    var arInfo = $('#ar-info');
+    var pins = $$('.pin', arView);
+    var stream = null;
+
+    var setMix = function (v) {
+      v = Math.max(0, Math.min(100, Math.round(v)));
+      mix.value = v;
+      mixOut.textContent = v + '%';
+      photo.style.opacity = v / 100;
+      // 옛 사진이 흐려지면 번호도 숨깁니다.
+      arView.classList.toggle('pins-off', v < 35);
+    };
+    mix.addEventListener('input', function () { setMix(+mix.value); });
+
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () {
+        var info = PINS[+p.getAttribute('data-pin')];
+        pins.forEach(function (x) { x.classList.toggle('on', x === p); });
+        arInfo.innerHTML = '<b>' + p.textContent + '. ' + esc(info.t) + '</b><p>' + esc(info.d) + '</p>';
+      });
+    });
+
+    var stopCam = function () {
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      stream = null;
+      video.srcObject = null;
+      video.hidden = true;
+      arView.classList.remove('live');
+      camBtn.textContent = '카메라 켜기';
+      setMix(100);
+    };
+    camBtn.addEventListener('click', function () {
+      if (stream) { stopCam(); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        arStatus.textContent = '이 브라우저에서는 카메라를 쓸 수 없어요. 사진만 볼 수 있어요.';
+        return;
+      }
+      camBtn.disabled = true;
+      arStatus.textContent = '카메라를 켜는 중이에요.';
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+        .then(function (s) {
+          stream = s;
+          video.srcObject = s;
+          video.hidden = false;
+          var played = video.play();
+          if (played && played.catch) played.catch(function () {});
+          arView.classList.add('live');
+          camBtn.textContent = '카메라 끄기';
+          arStatus.textContent = '';
+          setMix(50);
+        })
+        .catch(function (err) {
+          arStatus.textContent = err && err.name === 'NotAllowedError'
+            ? '카메라 사용을 허용하지 않아서 사진만 보여 드려요.'
+            : '카메라를 켜지 못했어요. 사진만 볼 수 있어요.';
+        })
+        .then(function () { camBtn.disabled = false; });
+    });
+    window.addEventListener('pagehide', function () { if (stream) stopCam(); });
+    setMix(100);
+  }
+
   /* ── 지도 ── */
   var el = document.getElementById('leaflet');
   if (!el) return;

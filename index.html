@@ -16,7 +16,7 @@
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEdu_OTFBoldA.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -43,6 +43,9 @@
       <a class="toc-h" href="#map">지도</a>
       <a class="toc-h" href="#route">오는 길</a>
       <a class="toc-h" href="#story">지나온 길</a>
+      <a class="toc-h" href="#ideas">더하고 싶은 서비스</a>
+      <a class="toc-i" href="#idea-course">강촌 코스 추천</a>
+      <a class="toc-i" href="#idea-ar">옛 강촌역 AR 안내</a>
     </nav>
   </aside>
 
@@ -224,6 +227,104 @@
       </div>
     </section>
 
+    <section id="ideas" class="ideas">
+      <h2>강촌에 더하고 싶은 서비스</h2>
+      <p class="section-lead">아래 두 가지는 지금 강촌에 있는 서비스가 아니라, 강촌을 조사하면서 있으면 좋겠다고 생각한 IT 서비스 아이디어입니다. 어떻게 쓰일지 직접 눌러 볼 수 있게 체험판을 함께 만들었습니다.</p>
+
+      <article class="spot idea" id="idea-course">
+        <h3>강촌 코스 추천</h3>
+        <p class="lead">머무는 시간과 하고 싶은 것을 고르면, 강촌의 가볼 곳을 동선에 맞게 이어 코스로 짜 주는 서비스입니다.</p>
+
+        <div class="part">
+          <h4>왜 필요할까</h4>
+          <p>강촌의 가볼 곳은 서로 꽤 떨어져 있습니다. 옛 강촌역 일대는 강촌역에서 600m쯤이지만 구곡폭포는 걸어서 1시간쯤 걸리고, 레일바이크는 한 정거장 떨어진 김유정역에서 탑니다. 레일바이크는 당일 예약도 안 되기 때문에, 처음 오는 사람은 무엇을 어떤 순서로 볼지 미리 정해 두는 것이 좋습니다.</p>
+        </div>
+
+        <div class="part">
+          <h4>어떻게 동작할까</h4>
+          <p>고른 장소를 동선에 맞는 순서로 줄 세우고, 장소 사이의 거리와 요금을 붙여 보여 줍니다. 반나절이면 두 곳까지만 넣어 무리하지 않게 합니다.</p>
+          <dl class="facts">
+            <div><dt>쓰는 기술</dt><dd>추천 규칙(알고리즘), 위치 정보(GPS), 지도 길찾기</dd></div>
+            <div><dt>여는 방법</dt><dd>강촌역 안내판의 QR 코드를 휴대폰으로 찍기</dd></div>
+            <div class="wide"><dt>앞으로 더할 것</dt><dd>경춘선 열차 시간표와 레일바이크 남은 자리를 함께 보여 주기</dd></div>
+          </dl>
+        </div>
+
+        <div class="part">
+          <h4>체험해 보기</h4>
+          <div class="demo">
+            <form class="planner" id="planner">
+              <fieldset>
+                <legend>머무는 시간</legend>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="time" value="half" checked>반나절</label>
+                  <label class="opt"><input type="radio" name="time" value="day">하루</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>하고 싶은 것 <span class="hint" id="pick-hint">반나절은 두 가지까지 고를 수 있어요.</span></legend>
+                <div class="opts">
+                  <label class="opt"><input type="checkbox" name="want" value="railbike">레일바이크 타기</label>
+                  <label class="opt"><input type="checkbox" name="want" value="river" checked>강가 산책하기</label>
+                  <label class="opt"><input type="checkbox" name="want" value="mountain">삼악산 오르기</label>
+                  <label class="opt"><input type="checkbox" name="want" value="falls">구곡폭포 보기</label>
+                  <label class="opt"><input type="checkbox" name="want" value="ski">스키 타기 (겨울)</label>
+                </div>
+              </fieldset>
+            </form>
+            <div class="plan-out" id="plan-out" aria-live="polite"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="spot idea" id="idea-ar">
+        <h3>옛 강촌역 AR 안내</h3>
+        <p class="lead">옛 강촌역 자리에서 휴대폰 카메라를 비추면, 기차가 서던 시절의 사진을 지금 풍경 위에 겹쳐 보여 주는 증강현실(AR) 서비스입니다.</p>
+
+        <div class="part">
+          <h4>왜 필요할까</h4>
+          <p>강촌역은 1939년부터 2010년까지 북한강 가에 있었고, 1970~80년대에는 대학생들이 기차를 타고 MT를 오던 곳이었습니다. 2010년 복선전철이 놓이면서 역은 600m쯤 떨어진 새 자리로 옮겨 갔고, 지금 옛 강촌역에는 경춘선 열차 대신 레일바이크 낭만열차가 도착합니다. 옛 역을 찾은 사람이 그 자리에서 기차가 서던 시절을 직접 볼 수 있으면 좋겠다고 생각했습니다.</p>
+        </div>
+
+        <div class="part">
+          <h4>어떻게 동작할까</h4>
+          <p>휴대폰의 위치(GPS)와 방향 센서로 지금 어디를 보고 있는지 알아낸 뒤, 그 자리에서 찍힌 옛 사진을 카메라 화면 위에 겹쳐 보여 줍니다. 사진 속 번호를 누르면 설명이 나옵니다.</p>
+          <dl class="facts">
+            <div><dt>쓰는 기술</dt><dd>증강현실(AR), 위치 정보(GPS), 방향 센서</dd></div>
+            <div><dt>쓰는 곳</dt><dd>옛 강촌역 일대 (레일바이크 도착 뒤)</dd></div>
+            <div class="wide"><dt>앞으로 더할 것</dt><dd>연도를 고르면 그해의 사진과 이야기로 바뀌기 (1939년 역 개업, 1972년 출렁다리, 2012년 레일바이크)</dd></div>
+          </dl>
+        </div>
+
+        <div class="part">
+          <h4>체험해 보기</h4>
+          <p class="demo-note">카메라를 켜면 지금 휴대폰에 보이는 장면 위에 1984년 사진이 겹쳐집니다. 막대를 움직여 옛 사진을 흐리게 하거나 진하게 해 보세요.</p>
+          <div class="demo ar">
+            <div class="ar-view" id="ar-view">
+              <p class="ar-empty">카메라가 꺼져 있어요</p>
+              <video id="ar-video" playsinline muted hidden></video>
+              <img id="ar-photo" src="images/old-station-1984.jpg" width="1280" height="1591" loading="lazy" alt="1984년 6월, 강촌역 앞을 지나는 비둘기호 열차">
+              <button type="button" class="pin" style="left:57%;top:63%" data-pin="0" aria-label="1번 설명 보기">1</button>
+              <button type="button" class="pin" style="left:37%;top:44%" data-pin="1" aria-label="2번 설명 보기">2</button>
+              <button type="button" class="pin" style="left:84%;top:52%" data-pin="2" aria-label="3번 설명 보기">3</button>
+            </div>
+            <div class="ar-side">
+              <button type="button" class="btn-main" id="ar-cam">카메라 켜기</button>
+              <label class="ar-label" for="ar-mix">옛 사진 겹치기 <output id="ar-mix-out" for="ar-mix">100%</output></label>
+              <input type="range" id="ar-mix" min="0" max="100" step="1" value="100">
+              <div class="ar-ends" aria-hidden="true"><span>지금</span><span>1984년</span></div>
+              <div class="ar-info" id="ar-info" aria-live="polite">
+                <b>사진 위 번호를 눌러 보세요</b>
+                <p>번호마다 그 자리의 이야기가 나옵니다.</p>
+              </div>
+              <p class="ar-status" id="ar-status" role="status"></p>
+              <p class="small-note">카메라 화면은 이 기기에서만 보이고, 저장하거나 어디로 보내지 않습니다.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <footer class="foot">
       <p class="made">제작: <a href="https://eunyool10.github.io/link-collection/" data-leave>은율</a></p>
       <button type="button" class="link-btn" data-open-credits>출처와 사용한 자료</button>
@@ -300,6 +401,8 @@
         <a href="https://ko.wikipedia.org/wiki/%EC%97%98%EB%A6%AC%EC%8B%9C%EC%95%88_%EA%B0%95%EC%B4%8C" target="_blank" rel="noopener">위키백과 ‘엘리시안 강촌’</a>,
         <a href="https://m.etnews.com/20251201000340" target="_blank" rel="noopener">전자신문 2025.12.1</a>
       </dd>
+      <dt>강촌에 더하고 싶은 서비스</dt>
+      <dd>코스 추천과 AR 안내의 장소 정보는 위의 출처를 따랐습니다. AR 체험에는 사진 ‘옛 강촌역과 비둘기호 (1984)’를 썼습니다.</dd>
     </dl>
 
     <h3>사진</h3>
@@ -335,6 +438,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="main.js?v=10"></script>
+<script src="main.js?v=11"></script>
 </body>
 </html>
