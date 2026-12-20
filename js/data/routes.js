@@ -1,0 +1,92 @@
+// 장소 사이의 길. OpenStreetMap 도로 자료로 OSRM이 계산한 값입니다 (2026년 12월 20일).
+// [거리(m), 시간(분), 선 모양(polyline)]
+export const CAR = {
+  "gangchon-gugok": [2073,5,"w`weF_p_jWNnMMv@fAnCdHdLtApCZbDCxEN~B`BrEjAhB~AjEApA_AtC@lBN~@fFnDrJfDjE^\\|@[hDN`A`@~@p@XbBB"],
+  "gangchon-oldstation": [1327,2,"w`weF_p_jWQqOuCCcL`AuDHsAVqAt@}IhIcJnHc@PaCD"],
+  "gangchon-yuwonji": [1102,2,"w`weF_p_jWQqOuCCcL`AuDHsAVqAt@iFtEcGrFFR"],
+  "gangchon-railpark": [9843,12,"w`weF_p_jWQqOgOv@_EkOkJrDeNnLuW|EeC_YgTwr@}EkVqOgdBmIyUoJ_NuB_J?kLnBmIj_@ed@fE{QfDwj@nIqZ|FqIrBn@xByFbHi@@iBnD]jKkg@{DoNiFoF"],
+  "gangchon-gimyu": [10753,12,"w`weF_p_jWQqOgOv@_EkOkJrDeNnLuW|EeC_YgTwr@}EkVqOgdBmIyUoJ_NuB_J?kLnBmIj_@ed@fE{QfDwj@bJ_]GeJiEqT_@mXfFa{@xAaIiDI}@~@q@`DlEtG`MzHzCw@"],
+  "gangchon-deungseon": [5234,6,"w`weF_p_jWQqOgOv@_EkOkJrDeNnLqF~AcOlC_@Oy@iPkAuGeCwJaP_g@}EkVmJcjA_CoTdDz^a@aB"],
+  "gangchon-elysian": [7417,18,"w`weF_p_jWQqOoVfAeDlAmNhM_AaBeElFaG\\qGvL}@dGmQre@we@xv@qGbTyBxc@|@vGSfLeGnq@q@p_@xI@z@zAnGVjViOvM{B`LFrFaE"],
+  "gangchon-baekyang": [5847,13,"w`weF_p_jWQqOoVfAeDlAmNhM_AaBeElFaG\\qGvL}@dGmQre@we@xv@qGbTgDpy@yK`qA"],
+  "gugok-oldstation": [3185,7,"yjueFqd|iWcBCsAyAOaAZiD]}@kE_@sJgDgFoDQmD~@uC@qAmGiOg@}NcMgUkEqFiBcIcCoEaB{EuIt@_UvR}Az@aCD"],
+  "gugok-yuwonji": [2960,7,"yjueFqd|iWcBCsAyAOaAZiD]}@kE_@sJgDgFoDQmD~@uC@qAmGiOg@}NcMgUkEqFiBcIcCoEaB{EuIt@ePpNFR"],
+  "gugok-railpark": [11701,17,"yjueFqd|iWwD}AQiHgXwJn@uKmGiOg@}NoSy\\oO{f@qYbRuW|EeC_Ye[cjAqOgdBsXyo@nByVj_@ed@fE{QfDwj@nIqZ|FqIrBn@xByFtMqDjKkg@{DoNiFoF"],
+  "gugok-gimyu": [12610,17,"yjueFqd|iWwD}AQiHgXwJn@uKmGiOg@}NoSy\\oO{f@qYbRuW|EeC_Ye[cjAqOgdBsXyo@nByVj_@ed@fE{QfDwj@bJ_]qEw_@_@mX`IceAgFt@q@`DlEtG`MzHzCw@"],
+  "gugok-deungseon": [7092,11,"yjueFqd|iWcBCsAyAQiH_QgEgFoDQmD`AgFmGiOg@}NoSy\\oO{f@kJrDeNnLuW|EeC_YgTwr@}EkVmNs_BdDz^a@aB"],
+  "gugok-elysian": [9275,22,"yjueFqd|iWcBCsAyAQiH_QgEgFoDQmD`AgFmGiOg@}NoSy\\oIoV{Hf@_Q~N_AaBeElF{Gz@wFxK}@dGmQre@ie@`v@{F|P}Cvg@|@vGSfLeGnq@q@p_@xI@z@zAnGVjViOvM{B`LFrFaE"],
+  "gugok-baekyang": [7704,18,"yjueFqd|iWcBCsAyAQiH_QgEgFoDQmD`AgFmGiOg@}NoSy\\oIoV{Hf@_Q~N_AaBeElFaG\\qGvL}@dGmQre@ie@`v@{F|PkEn}@yK`qA"],
+  "oldstation-yuwonji": [245,1,"gyxeFig_jW`CE|A{@xCeCFR"],
+  "oldstation-railpark": [8500,10,"gyxeFig_jWcRmG`@mGkAsQqUaw@}EkVqOgdBmIyUoJ_NeC_Oh@{JtCgIj]{`@fE{QfDwj@nIqZ|FqIrBn@xByFbHi@@iBnD]jKkg@{DoNiFoF"],
+  "oldstation-gimyu": [9410,10,"gyxeFig_jWcRmG`@mGkAsQqUaw@}EkVqOgdBmIyUoJ_NeC_Oh@{JtCgIj]{`@fE{QfDwj@bJ_]GeJiEqT_@mXfFa{@xAaIiDI}@~@q@`DlEtG`MzHzCw@"],
+  "oldstation-deungseon": [3891,5,"gyxeFig_jWcRmG`@mGSsHw@_HoDaOaP_g@}EkVmJcjA_CoTdDz^a@aB"],
+  "oldstation-elysian": [6560,16,"gyxeFig_jW`CEvFaE_AaBeElF{Gz@wFxK}@dGmQre@ie@`v@{F|P}Cvg@|@vGSfLeGnq@q@p_@xI@z@zAnGVjViOvM{B`LFrFaE"],
+  "oldstation-baekyang": [4989,12,"gyxeFig_jW`CEvFaE_AaBeElF{Gz@wFxK}@dGmQre@ie@`v@oFvOwEt~@yK`qA"],
+  "yuwonji-railpark": [8745,10,"emxeF}l_jW_GlDiCB{QkG`@mGkAsQqUaw@}EkVqOgdBmIyUoJ_NeC_Oh@{JtCgIj]{`@fE{QfDwj@nIqZ|FqIrBn@xByFbHi@@iBnD]jKkg@{DoNiFoF"],
+  "yuwonji-gimyu": [9654,11,"emxeF}l_jW_GlDiCB{QkG`@mGkAsQqUaw@}EkVqOgdBmIyUoJ_NeC_Oh@{JtCgIj]{`@fE{QfDwj@bJ_]GeJiEqT_@mXfFa{@xAaIiDI}@~@q@`DlEtG`MzHzCw@"],
+  "yuwonji-deungseon": [4136,5,"emxeF}l_jWGSwF`EiCB{QkG`@mGSsHw@_HoDaOaP_g@}EkVmJcjA_CoTdDz^a@aB"],
+  "yuwonji-elysian": [6335,16,"emxeF}l_jWgAuBeElF{Gz@wFxK}@dGmQre@ie@`v@oFvOiD|h@|@vGSfLeGnq@q@p_@xI@z@zAnGVjViOvM{B`LFrFaE"],
+  "yuwonji-baekyang": [4764,12,"emxeF}l_jWgAuBeElF{Gz@wFxK}@dGmQre@ie@`v@oFvOwEt~@yK`qA"],
+  "railpark-gimyu": [560,1,"g~xeFi}njWv@l@Ku@oAaEi@eAcAkA{HwGp@{@hBB"],
+  "railpark-deungseon": [6345,7,"g~xeFi}njWhFnFlCpMkJlj@}PvAqCi@wCaDeB_JoDqErEb^?bEgJx^_E~h@eFlTkZx]iClFuAlHEbIjAbI|MxTvGrRtEbc@a@aB"],
+  "railpark-elysian": [15782,26,"g~xeFi}njWhFnFlCpMkJlj@oUl@mLsUrEfd@gJx^_E~h@mHxWaZf]oD`RlB|OzUvf@lLr}AlH|^`Rtk@vDlUOlLlRrG`KeE_AaBeElF{Gz@c[rz@ie@`v@oFvOwL~qCdTtBjViOxZsBrFaE"],
+  "railpark-baekyang": [14211,22,"g~xeFi}njWhFnFlCpMkJlj@oUl@mLsUrEfd@gJx^_E~h@mHxWaZf]mDxTdC~NhLhQvGrRlLr}AlH|^`Rtk@vDlUOlLlRrG`KeE_AaBeElF{Gz@c[rz@ie@`v@oFvOqRvpC"],
+  "gimyu-deungseon": [6458,7,"ygyeFurojW{Cv@}NsJqC}EpA}DnBGFpEqF~}@^lXfExWKlGgI~YsEnk@uDvQ_GlJ{S`UiClFuAlHEbIjAbI|MxTvGrRtEbc@a@aB"],
+  "gimyu-elysian": [15895,26,"ygyeFurojW{Cv@}NsJqC}EpA}DnBGFpEqF~}@zEty@gI~YiKf~@y]hc@mDxTdC~NhLhQvGrRlLr}AlH|^`Rtk@vDlUOlLlRrG`KeE_AaBeElF{Gz@c[rz@ie@`v@oFvOwL~qCdTtBjViOxZsBrFaE"],
+  "gimyu-baekyang": [14324,22,"ygyeFurojW{Cv@}NsJqC}EpA}DnBGFpEqF~}@zEty@gI~YiKf~@y]hc@mDxTdC~NhLhQvGrRlLr}AlH|^`Rtk@vDlUOlLlRrG`KeE_AaBeElF{Gz@c[rz@ie@`v@oFvOqRvpC"],
+  "deungseon-elysian": [9533,19,"ovzeFa~djWxFp|@lH|^`Rtk@vDlUOlLlRrGhCCvFaE_AaBeElF{Gz@wFxK}@dGmQre@ie@`v@oFvOiD|h@|@vGSfLeGnq@q@p_@xI@z@zAnGVjViOvM{B`LFrFaE"],
+  "deungseon-baekyang": [7963,15,"ovzeFa~djWxFp|@lH|^`Rtk@vDlUOlLlRrGhCCvFaE_AaBeElF{Gz@wFxK}@dGmQre@ie@`v@oFvOwEt~@yK`qA"],
+  "elysian-baekyang": [1710,4,"efyeFegwiWsF`EaE\\_Fe@wMzBqCfCyHxCiC~C}DrA_Ga@_I|@kGk@RyC"]
+};
+
+export const FOOT = {
+  "gangchon-gugok": [2404,32,"eyveF_r_jWZl@tAhAjCf@zC|ClDbC`@pBbBtD@r@d@lBf@d@j@hA\\rClAxBIpAj@tBUdA?zBpE~Ir@`@dBtFrDfDdCEp@d@hCt@iApB{AnGg@k@iAk@_AAyB`Dw@Rc@t@^^Hd@[hDN`A`@~@p@XbBB"],
+  "gangchon-oldstation": [1418,19,"eyveF_r_jWaAmFF_CW{A_AJ{D]kADcL`AuDHsAVqAt@wClCs@vBqBb@cKnIc@PaCD"],
+  "gangchon-yuwonji": [1193,16,"eyveF_r_jWaAmFF_CW{A_AJ{D]kADcL`AuDHsAVqAt@wClCs@vBqBb@oD~CFR"],
+  "gangchon-railpark": [9358,125,"eyveF_r_jWqAiMqDGMkLgI~AgGwA}AqMcCcGSwMf@m@_AuJ{Ay@\\mCw@k@n@sEtFeHtEsYkAuKjAyFsBgMN}J{AmIcFuJQkDyAAeDiEnAsEo@wBp@_DDvBzBz@f@lC~BoGB{HgC}UnAiOdDmFwHoIgAuId@_DkBiEgGm@a@sFjAiC_BkB`@qQs@sJuCcFkDiBaGcNuGaDmBiL~DeGgGwBxByFbHi@@iBnD]`Icb@VmHg@kCsBwFwEuE"],
+  "gangchon-gimyu": [9797,131,"eyveF_r_jWqAiMqDGMkLgI~AgGwA}AqMcCcGSwMf@m@_AuJ{Ay@\\mCw@k@n@sEtFeHjDkRh@gFkAuKjAyFsBgM`@qHmByKcFuJUqDuABeDiEnAsEo@wBp@_DDvBzBz@f@lC~BoGB{HgC}UnAiOdDmFwHoIgAuId@_DkBiEgGm@a@sFjAiC_BkB`@qQs@sJuCcFkDiBaGcNgAmAwCO_CeF\\aBaAeD~DeGgGwBxByFbHi@@iBnD]|Iih@wBeLgEmFiEiK~@m@cAyG{CG"],
+  "gangchon-deungseon": [4481,60,"eyveF_r_jWaAmFO{E{FQyVhBiFbEs@vBqBb@gL`J{DCoOwF`@{DEgIi@iEkD}PsQqj@}BeKgDmUoAqRBaI]aFSoBoBZb@I_BoO"],
+  "gangchon-elysian": [6377,75,"eyveF_r_jWpBvBjCf@hI`HdCfHf@`DrAnB\\rClAxBIpAj@tBU`EpE~Ir@`@dBtFrDfDdCEzDzAiApB{AnGqBwA_AAuEjFh@dAWfEl@bB_DvG}@QkGhJa@rAf@|EiBCsBbBsBfHcBfDw@nEkAxBgAnEiA~BaEnCaBbENz@_@`CRh@hFpFhF~CoA`C@dB[`@fBr@kAfDuCrCyAhGmE|GWdB{AxA{CL}KkAeCf@kASoAl@mBiAmBQsX|PmFfA"],
+  "gangchon-baekyang": [5907,79,"eyveF_r_jWqAiMa\\~@}HzEeDr@sAk@aJ~LaG\\qGvL}@dGmQre@we@xv@qGbTgDpy@yK`qA"],
+  "gugok-oldstation": [3166,42,"yjueFqd|iWcBCsAyAOaAZiD]}@kCUs@yAqE{BmD_@u@{BoA_AWgCd@wB_@OmH_Qg@}NcMgUkEqFiBcIcCoEaB{EuIt@oEtDs@vBqBb@cKnIeDV"],
+  "gugok-yuwonji": [2941,39,"yjueFqd|iWcBCsAyAOaAZiD]}@kCUs@yAqE{BmD_@u@{BoA_AWgCd@wB_@OmH_Qg@}NcMgUkEqFiBcIcCoEaB{EuIt@oEtDs@vBqBb@oD~CFR"],
+  "gugok-railpark": [11322,151,"yjueFqd|iWwD}AQiH_QkGqCoEXkFmIoQg@}NcMgUa@em@gI~AgGwAaFuUReOuDiRdHyNjDkRh@wZ_Esc@yFgP{FeEpAkNhD`I~BoGcCy_@nAiOdDmFwHoImC_UgGm@gAol@cQqXuGaDmBiL~DeGgGwBxByFtMqD`Icb@OyLkImM"],
+  "gugok-gimyu": [11761,157,"yjueFqd|iWwD}AQiH_QkGqCoEXkFmIoQg@}NcMgUa@em@gI~AgGwAaFuUReOuDiRdHyNjDkRh@wZ_Esc@yFgP{FeEpAkNhD`I~BoGcCy_@nAiOdDmFwHoImC_UgGm@gAol@c\\ub@c@gG~DeGgGwBxByFtMqD|Iih@wBeLqKwRCgI{CG"],
+  "gugok-deungseon": [6229,83,"yjueFqd|iWcBCsAyAQiHkCUeGuEmD_@eC{DL_GmIoQg@}NoSy\\oIoVuIt@oEtDs@vByOdK{DCoOwFZcOi@iEkD}PqUwv@gDmUiBuc@SoBoBZb@I_BoO"],
+  "gugok-elysian": [4143,46,"yjueFqd|iWaD_@sCxG}@QQt@_CxB{ClGf@|EiBCsBbBsBfHcBfDw@nEkAxBgAnEiA~BaEnCaBbENz@_@`CRh@hFpFhF~CoA`C@dB[`@fBr@kAfDuCrCyAhGcAzBqAdAaCfGeE`@}KkAeCf@kASoAl@mBiAmBQsX|PmFfA"],
+  "gugok-baekyang": [5853,68,"yjueFqd|iWaD_@sCxG}@QqCnD{ClGf@|EiBCsBbBcLh^kGnGaBbEBfFrMpKiBhGfBr@aFzHyAhGwGhMeE`@}KkAaH`A{E{Aug@fYaLGwMzBsWtOkYORyC"],
+  "oldstation-yuwonji": [245,3,"gyxeFig_jW`CE|A{@xCeCFR"],
+  "oldstation-railpark": [9538,127,"gyxeFig_jW`CE|EmDsBoF`L}KxDmGvI{B}AqMcCcGSwMf@m@_AuJ{Ay@\\mCw@k@n@sEtFeHjDkRh@gFkAuKjAyFsBgM`@qHmByKcFuJUqDuABeDiEnAsEo@wBp@_DDvBzBz@f@lC~BoGB{HgC}UnAiOdDmFwHoIgAuId@_DkBiEgGm@a@sFjAiC_BkB`@qQs@sJuCcFkDiBaGcNuGaDmBiL~DeGgGwBxByFbHi@@iBnD]`Icb@VmHg@kCsBwFwEuE"],
+  "oldstation-gimyu": [9976,133,"gyxeFig_jW`CE|EmDsBoF`L}KxDmGvI{B}AqMcCcGSwMf@m@_AuJ{Ay@\\mCw@k@n@sEtFeHjDkRh@gFkAuKjAyFsBgM`@qHmByKcFuJUqDuABeDiEnAsEo@wBp@_DDvBzBz@f@lC~BoGB{HgC}UnAiOdDmFwHoIgAuId@_DkBiEgGm@a@sFjAiC_BkB`@qQs@sJuCcFkDiBaGcNuGaDmBiL~DeGgGwBxByFbHi@@iBnD]|Iih@wBeLgEmFiEiK~@m@cAyG{CG"],
+  "oldstation-deungseon": [3063,41,"gyxeFig_jWiQaG`@{DEgIi@iEkD}PsQqj@}BeKgDmUoAqRBaI]aFSoBoBZb@I_BoO"],
+  "oldstation-elysian": [5964,80,"gyxeFig_jWqAUwFpJwB|JgPdd@gd@d}@gJh\\kBzj@eGnq@q@p_@xI@z@zAnGVjViOvM{B`LFrFaE"],
+  "oldstation-baekyang": [4549,61,"gyxeFig_jWqAU}E`IqClLgPdd@gd@d}@wFdTt@pC{Ec@mCho@yK`qA"],
+  "yuwonji-railpark": [9323,124,"emxeF}l_jWuCoF`L}KxDmGvI{B}AqMcCcGSwMf@m@_AuJ{Ay@\\mCw@k@n@sEtFeHjDkRh@gFkAuKjAyFsBgM`@qHmByKcFuJUqDuABeDiEnAsEo@wBp@_DDvBzBz@f@lC~BoGB{HgC}UnAiOdDmFwHoIgAuId@_DkBiEgGm@a@sFjAiC_BkB`@qQs@sJuCcFkDiBaGcNuGaDmBiL~DeGgGwBxByFbHi@@iBnD]`Icb@VmHg@kCsBwFwEuE"],
+  "yuwonji-gimyu": [9761,130,"emxeF}l_jWuCoF`L}KxDmG|IuCcBwLcCcGSwMf@m@_AuJ{Ay@\\mCw@k@n@sEtFeHjDkRh@gFkAuKjAyFsBgM`@qHmByKcFuJUqDuABeDiEnAsEo@wBp@_DDvBzBz@f@lC~BoGB{HgC}UnAiOdDmFwHoIgAuId@_DkBiEgGm@a@sFjAiC_BkB`@qQs@sJuCcFkDiBaGcNgAmAwCO_CeF\\aBaAeD~DeGgGwBxByFbHi@@iBnD]|Iih@wBeLgEmFiEiK~@m@cAyG{CG"],
+  "yuwonji-deungseon": [3308,44,"emxeF}l_jWGSwF`EiCBaQ_G`@{DEgIi@iEkD}PsQqj@}BeKgDmUoAqRBaI]aFSoBoBZb@I_BoO"],
+  "yuwonji-elysian": [6209,83,"emxeF}l_jW_GlDsEO}E`IqClLgPdd@mc@t{@aFhP}DjQmA~e@eGnq@q@p_@xI@z@zAnGVjViOvM{B`LFrFaE"],
+  "yuwonji-baekyang": [4764,64,"emxeF}l_jWgAuBeElF{Gz@wFxK}@dGmQre@ie@`v@oFvOwEt~@yK`qA"],
+  "railpark-gimyu": [521,7,"g~xeFi}njW_GcGlDeCQm@a@qDOy@O[OI{B\\"],
+  "railpark-deungseon": [5525,74,"g~xeFi}njWhFnFlCpM}Ihh@oD\\AhBcHh@yBxFsBo@}FpIoIpZgDvj@gEzQa\\`_@yEpNKfInAxI`LhQ`IdVrD``@"],
+  "railpark-elysian": [15505,207,"g~xeFi}njWjIlMNxLaIbb@uMpDyBxFfGvB_EdGlBhLtG`DbQpXfAnl@fGl@lC~TvHnIeDlFoAhObCx_@_CnGiDaIqAjNzFdExFfP~Drc@i@vZkDjReHxNtDhRSdOfFzT}ItCqNpPoC|KmJ~Bc[rz@wSf]r@fEgPp[_Jt^eK`yBdTtBjViOxZsBrFaE"],
+  "railpark-baekyang": [13956,186,"g~xeFi}njWjIlMNxLaIbb@uMpDyBxFfGvB_EdGlBhLtG`DbQpXfAnl@fGl@lC~TvHnIeDlFoAhObCx_@_CnGiDaIqAjNzFdExFfP~Drc@i@vZkDjReHxNtDhRSdOfFzT}ItCqNpPoC|KmJ~Bc[rz@ck@vbAgTxtC"],
+  "gimyu-deungseon": [7308,98,"ygyeFurojWjCSrAtHeG|JkAStCbGo@|EsEnCgKbOwD@FlA}CfAyAa@sBrFHtDwDlGwBfKcA`AmKoB}@\\MpB{B|@aEaAeE|@dAbKlCnDz@pIkGnIcAlEuC~DwGpExA`NaF|HkBr@f@lB~B|AnArHbGdP|E`HdElBnEiEwIbPw@bHJ~HtB`JhLhQdFlNdFfd@"],
+  "gimyu-elysian": [15944,213,"ygyeFurojWzCFBfIpKvRvBdL}Ihh@uMpDyBxFfGvB_EdGb@fGb\\tb@fAnl@fGl@lC~TvHnIeDlFoAhObCx_@_CnGiDaIqAjNzFdExFfP~Drc@i@vZkDjReHxNtDhRSdOfFzT}ItCqNpPoC|KmJ~Bc[rz@wSf]r@fEgPp[_Jt^eK`yBdTtBjViOxZsBrFaE"],
+  "gimyu-baekyang": [14394,192,"ygyeFurojWzCFBfIpKvRvBdL}Ihh@uMpDyBxFfGvB_EdGb@fGb\\tb@fAnl@fGl@lC~TvHnIeDlFoAhObCx_@_CnGiDaIqAjNzFdExFfP~Drc@i@vZkDjReHxNtDhRSdOfFzT}ItCqNpPoC|KmJ~Bc[rz@ck@vbAgTxtC"],
+  "deungseon-elysian": [8933,119,"ovzeFa~djW~AnOc@HnB[RnBhBtc@fDlUpUvv@jD|Ph@hE[bOvNjFwFpJwB|JgPdd@gd@d}@gJh\\kBzj@eGnq@q@p_@xI@z@zAnGVjViOvM{B`LFrFaE"],
+  "deungseon-baekyang": [7517,100,"ovzeFa~djW~AnOc@HnB[RnBhBtc@fDlUpUvv@jD|Ph@hE[bOvNjFwFpJwB|JgPdd@gd@d}@wFdTt@pC{Ec@mCho@yK`qA"],
+  "elysian-baekyang": [1710,23,"efyeFegwiWsF`EaE\\_Fe@wMzBqCfCyHxCiC~C}DrA_Ga@_I|@kGk@RyC"]
+};
+
+// 차가 닿는 곳에서 걸어 들어가는 길: [거리(m), 선 모양]
+export const WALK_IN = {
+  gugok: [1107,"yjueFqd|iWfAPdAv@HbACt@XbAGVJx@JXTRn@Fl@d@Lb@CrAu@nCAd@?^ZrCJXj@h@dBhALTFp@?r@VhBz@|BZj@b@TRx@xAClASr@[hAOl@]NDVSBM"],
+  munbae: [2176,"yjueFqd|iWfAPdAv@DxBXbAGVJx@`@l@n@Fl@d@Lb@CrAu@nCAd@ZrDv@bArB~A^nEz@|BZj@b@TRx@xACZf@|@Vr@_@@rAQ\\R?t@o@UzBZERg@Bf@k@xCcBZWJCRj@DtAz@lCQ\\^D`@h@r@Bf@OxASRD`Cn@dAb@Bb@xBzCR~@`@h@_B@uAhAqD"],
+  deungseon: [423,"_yzeFgndjW}@Ya@FiAn@g@L[M_@NY^Ox@w@dAWH_Av@o@tAw@Ri@XGS"],
+  samak: [2237,"_yzeFgndjW}@YoEfAi@xA_E|EaBl@c@_BfAiBD_ElBwFmBT_CfB}ACs@nAk@LuFkE_FHcA`@q@Q}@d@o@m@kJXmG}AkDKW~@wDcCw@\\}@|AwBf@"],
+  gugokMunbae: [1424,"}jteFixziWCLWROEm@\\iAN[ReBZZf@\\B^Rr@_@@rAQ\\R?\\e@VI@JK^@d@Mh@ZERg@BHGtA]h@Ev@]NeAJWJCRj@DtAz@lCQ\\^D`@ZZLVBf@OxASRD`CTVXl@b@BXpBHFt@?dBR~@`@h@_B@uAhAqD"],
+  deungseonSamak: [1814,"al{eFgbdjW[kAfAiBD_ElBwFmBT_CfB}ACs@nAk@LuFkE_FHcA`@q@Q}@d@o@m@kJXmG}AkDKW~@wDcCw@\\}@|AwBf@"]
+};
+
+// 레일바이크가 달리는 옛 경춘선 철길 (OpenStreetMap)
+export const RAIL = [[[37.8167,127.71335],[37.81613,127.7128],[37.81557,127.71221],[37.81524,127.71176],[37.81499,127.71132],[37.81485,127.71096],[37.81475,127.71063],[37.81468,127.71038],[37.81461,127.70993],[37.8146,127.70957],[37.81462,127.70915],[37.81467,127.70878],[37.81475,127.70843],[37.81486,127.70811]],[[37.82202,127.68383],[37.82209,127.68367],[37.82264,127.68274],[37.82317,127.6822],[37.82454,127.68093],[37.82461,127.68087]],[[37.82229,127.68708],[37.822,127.68623],[37.82187,127.68575],[37.82182,127.68536]],[[37.82249,127.69297],[37.82262,127.69216]],[[37.82262,127.69216],[37.82278,127.69118],[37.82295,127.69004],[37.82298,127.68927],[37.82291,127.68868],[37.82273,127.68809],[37.82229,127.68708]],[[37.8247,127.6808],[37.8256,127.68004],[37.82637,127.67933],[37.8267,127.67877],[37.8269,127.67821],[37.8271,127.67755],[37.82718,127.67697]],[[37.82648,127.67426],[37.82549,127.67289],[37.82415,127.67097],[37.82407,127.67085],[37.82372,127.67034],[37.82349,127.66985],[37.82334,127.6694],[37.82322,127.66902],[37.82315,127.66869],[37.82307,127.66825],[37.82306,127.66818],[37.82296,127.66693],[37.8229,127.66503],[37.82264,127.66207]],[[37.82718,127.67697],[37.82713,127.6764],[37.827,127.67568],[37.82692,127.67538],[37.82668,127.67461],[37.82648,127.67426]],[[37.82461,127.68087],[37.8247,127.6808]],[[37.82182,127.68536],[37.82182,127.68491],[37.82186,127.68453]],[[37.82186,127.68453],[37.82195,127.68406],[37.82202,127.68383]],[[37.81853,127.70239],[37.81924,127.70081],[37.81953,127.70017],[37.82021,127.6987],[37.82085,127.6973],[37.82209,127.69457],[37.82228,127.69408],[37.82238,127.6937],[37.82249,127.69297]],[[37.81807,127.70345],[37.81853,127.70239]],[[37.81493,127.70792],[37.81512,127.70755],[37.81544,127.70707],[37.81775,127.70398],[37.81807,127.70345]],[[37.81486,127.70811],[37.81493,127.70792]],[[37.82264,127.66207],[37.82256,127.66026],[37.82251,127.65912],[37.82242,127.65768],[37.82226,127.65658],[37.822,127.6545],[37.82193,127.65339],[37.82161,127.65151],[37.82118,127.64988],[37.82017,127.64791],[37.8191,127.64531],[37.81803,127.6435],[37.81783,127.64312]]];
